@@ -18,7 +18,7 @@ non-fast-forward or on uncommitted changes you did not make.
 | Structural work | `docs/agents/ARCHITECTURE.md` |
 | Old code or a past decision needs explaining | `docs/agents/DECISIONS-SUPERSEDED.md`, `PATTERNS-SUPERSEDED.md` (never obeyed) |
 | UI work | `docs/design/DESIGN.md`, `docs/design/registry.yaml` |
-| You need the full requirements (entities, legal rules, roles) | `docs/brief.md` (not written yet: see Q-001) |
+| You need the full requirements (entities, legal rules, roles) | `docs/brief.md` |
 
 **Flow:** a change to more than a few lines, or one with a design choice, starts with
 `/plan`. The approved plan runs with `/build`. Small fixes go straight to build, with
@@ -81,32 +81,42 @@ without new evidence. A rejected proposal is added there with the reason.
 P32 from the Web Avansat catalogue: a platform for a real driving school.
 Students (cursanți) with a file and progress; scheduling of sessions by instructor
 and car; legal rules on hours; exams; payments in instalments.
-Roles: student, instructor, admin. The full brief will be `docs/brief.md`.
-The repo was empty at setup: no code exists yet.
+Roles: student, instructor, admin. The full brief is `docs/brief.md`.
+Built so far: the scaffold (health route, first migration, placeholder page, CI).
 
 ## 2. Stack and commands
 TypeScript, npm workspaces (`server/`, `client/`, `shared/`). Server: Node.js +
 Fastify with validation schemas, PostgreSQL 16 (`btree_gist`), `node-pg-migrate`
 with plain SQL (no ORM), Postgres sessions with an httpOnly cookie, scrypt,
 nodemailer. Client: React + Vite, CSS variables, no Tailwind. Documents in
-S3-compatible object storage (MinIO locally). Tests: Vitest on a real Postgres,
-Playwright. Local Docker Compose: Postgres, MinIO, Mailpit. CI: GitHub Actions.
+S3-compatible object storage (not set up yet: Q-009). Tests: Vitest on a real Postgres,
+Playwright (not set up yet). Local Docker Compose: Postgres, Mailpit. CI: GitHub Actions.
+TypeScript stays on 6.0 until `typescript-eslint` supports 7.
 
-No command exists yet (no `package.json`). Not run: nothing to run. When the
-scaffold lands, write the exact commands here: install, dev, build, type-check,
-lint, test (Vitest), e2e (Playwright), migrate, `docker compose up`, screenshots.
-Screenshot tool: Playwright (see Q-004).
+Run from the repo root, on Node 26, with `.env` copied from `.env.example`:
+
+| What | Command |
+|---|---|
+| Install | `npm ci` |
+| Services | `docker compose up -d --wait` |
+| Migrate | `npm run migrate` (development) · `npm run migrate:test` (test database) |
+| Dev | `npm run dev:server` · `npm run dev:client` |
+| Test (Vitest) | `npm test` |
+| Lint · type-check · build | `npm run lint` · `npm run typecheck` · `npm run build` |
+
+Not defined yet: e2e and screenshots (Playwright, see Q-004).
 
 ## 3. Layout
-Planned (D-001); folders do not exist yet:
 - `server/` Fastify API, SQL migrations, server tests
 - `client/` React + Vite app, CSS variables
 - `shared/` types and validation shared by both
+- `docker/` files mounted by `docker-compose.yml` · `.github/workflows/` CI
 - `docs/agents/` ledger and guides · `docs/design/` design system · `docs/brief.md` requirements
 
 ## 4. Rules for this repo
 - No ORM: SQL is written by hand in migrations and queries (D-002).
-- Tests that touch data run on a real Postgres, never a mock (D-007).
+- Tests that touch data run on a real Postgres, never a mock (D-007), in the
+  separate `app_test` database (`TEST_DATABASE_URL`), never the development one.
 - Secrets live in env files that are git-ignored; commit only `.env.example`.
 
 ## 5. Release
@@ -114,7 +124,7 @@ Not decided: see Q-003 (branches, versioning, deploy). Nobody pushes, tags or
 deploys without the user's go.
 
 ## 6. Definition of done
-- Test command passes (not defined yet: first scaffold task).
-- Type-check and build pass (not defined yet).
+- `npm test` passes.
+- `npm run lint`, `npm run typecheck` and `npm run build` pass.
 - Screenshots of every changed screen, light and dark, compared with `docs/design/DESIGN.md`.
 - New practices recorded as candidate patterns; open points recorded as Q- entries.

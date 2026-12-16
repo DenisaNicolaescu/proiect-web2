@@ -17,6 +17,7 @@
 - Q-006 · What are the design tokens (colors, type, spacing) and any brand of the school?
 - Q-007 · How are instalment payments processed (provider, or only tracked by hand)?
 - Q-008 · Which real notification channel runs in production: SMS via SMSLink.ro, email via Brevo, or both?
+- Q-009 · Which object storage runs locally and in production?
 
 ---
 
@@ -34,11 +35,13 @@
 
 ## Q-003 · What are the branches, version source, deploy target and release process?
 - **Status:** open
+- **Confirmed:** 2026-12-16 (still open)
 - **Blocks:** AGENTS.md section 5
 - **Who answers:** The user
 
 ## Q-004 · How are screens screenshotted (Playwright command, login state, seed data)?
 - **Status:** open
+- **Confirmed:** 2026-12-16 (still open)
 - **Blocks:** the UI definition of done
 - **Who answers:** The user
 - **Proposed answer:** Playwright (D-007) once the app runs.
@@ -52,6 +55,7 @@
 
 ## Q-006 · What are the design tokens (colors, type, spacing) and any brand of the school?
 - **Status:** open
+- **Confirmed:** 2026-12-16 (still open)
 - **Blocks:** `docs/design/DESIGN.md` token tables; every UI mock
 - **Who answers:** The user / designer
 
@@ -65,3 +69,9 @@
 - **Blocks:** the production notification sender (reminders, instructor cancellations)
 - **Who answers:** The user, after the interview with the school
 - **Proposed answer:** SMS via SMSLink.ro and/or email via Brevo, to confirm at the interview. Locally and in CI notifications stay on Mailpit or a fake channel (the user's note, not yet a decision).
+
+## Q-009 · Which object storage runs locally and in production?
+- **Status:** open
+- **Blocks:** student documents (D-008), the object storage service in Docker Compose (D-009)
+- **Who answers:** The user, together with the deploy plan (Q-003)
+- **Context:** The official MinIO images can no longer be pulled (Docker Hub denies access, the quay.io tags tried do not exist) and the `minio/minio` repository is archived, checked 2026-12-16. The user declined the `pgsty/minio` fork.
