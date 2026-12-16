@@ -1,0 +1,59 @@
+# Open questions — P32 driving school platform
+
+<!-- graffino-agentic:begin v1 -->
+> Unknowns. Work that depends on an open question is out of scope until it is
+> answered. Only the user answers; an agent never answers by guessing. An agent may
+> write a `Proposed answer` the evidence supports; the question stays
+> `investigating` until the user confirms it.
+> Answered entries stay, with the answer and date, and usually become a D- or PATTERN-.
+<!-- graffino-agentic:end -->
+
+## Index
+- Q-001 · Where is the full brief (`docs/brief.md`)?
+- Q-002 · What are the legal rules on hours (per student, instructor, day, car; theory vs practice)?
+- Q-003 · What are the branches, version source, deploy target and release process?
+- Q-004 · How are screens screenshotted (Playwright command, login state, seed data)?
+- Q-005 · Which runner does CI use: Graffino self-hosted (`[self-hosted, graffino]`) or GitHub-hosted (`ubuntu-latest`)?
+- Q-006 · What are the design tokens (colors, type, spacing) and any brand of the school?
+- Q-007 · How are instalment payments processed (provider, or only tracked by hand)?
+
+---
+
+## Q-001 · Where is the full brief (`docs/brief.md`)?
+- **Status:** open
+- **Blocks:** everything beyond the summary: entities, fields, flows
+- **Who answers:** The user
+- **Proposed answer:** The user will add `docs/brief.md`.
+
+## Q-002 · What are the legal rules on hours (per student, instructor, day, car; theory vs practice)?
+- **Status:** open
+- **Blocks:** the scheduling rules and their constraints
+- **Who answers:** The user (brief) / school
+- **Proposed answer:** Rules come from the brief.
+
+## Q-003 · What are the branches, version source, deploy target and release process?
+- **Status:** open
+- **Blocks:** AGENTS.md section 5
+- **Who answers:** The user
+
+## Q-004 · How are screens screenshotted (Playwright command, login state, seed data)?
+- **Status:** open
+- **Blocks:** the UI definition of done
+- **Who answers:** The user
+- **Proposed answer:** Playwright (D-007) once the app runs.
+
+## Q-005 · Which runner does CI use: Graffino self-hosted (`[self-hosted, graffino]`) or GitHub-hosted (`ubuntu-latest`)?
+- **Status:** open
+- **Blocks:** the CI workflow
+- **Who answers:** The user
+
+## Q-006 · What are the design tokens (colors, type, spacing) and any brand of the school?
+- **Status:** open
+- **Blocks:** `docs/design/DESIGN.md` token tables; every UI mock
+- **Who answers:** The user / designer
+
+## Q-007 · How are instalment payments processed (provider, or only tracked by hand)?
+- **Status:** open
+- **Blocks:** the payments feature
+- **Who answers:** The user (brief)
+
