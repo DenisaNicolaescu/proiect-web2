@@ -2,5 +2,13 @@
   "name": "@start-auto/server",
   "version": "0.0.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "migrate": "node --env-file-if-exists=../.env ../node_modules/node-pg-migrate/bin/node-pg-migrate.js up",
+    "migrate:test": "npm run migrate -- --database-url-var TEST_DATABASE_URL"
+  },
+  "dependencies": {
+    "node-pg-migrate": "^9.0.1",
+    "pg": "^8.23.1"
+  }
 }
