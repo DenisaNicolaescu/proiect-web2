@@ -10,3 +10,6 @@ test-results/
 !.claude/skills/
 !.claude/agents/
 .claude/worktrees/
+
+# Windows download markers
+*:Zone.Identifier

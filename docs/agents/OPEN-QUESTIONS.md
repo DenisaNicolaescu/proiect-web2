@@ -9,21 +9,22 @@
 <!-- graffino-agentic:end -->
 
 ## Index
-- Q-001 · Where is the full brief (`docs/brief.md`)?
+- Q-001 · Where is the full brief (`docs/brief.md`)? · _answered_
 - Q-002 · What are the legal rules on hours (per student, instructor, day, car; theory vs practice)?
 - Q-003 · What are the branches, version source, deploy target and release process?
 - Q-004 · How are screens screenshotted (Playwright command, login state, seed data)?
-- Q-005 · Which runner does CI use: Graffino self-hosted (`[self-hosted, graffino]`) or GitHub-hosted (`ubuntu-latest`)?
+- Q-005 · Which runner does CI use: Graffino self-hosted (`[self-hosted, graffino]`) or GitHub-hosted (`ubuntu-latest`)? · _answered_
 - Q-006 · What are the design tokens (colors, type, spacing) and any brand of the school?
 - Q-007 · How are instalment payments processed (provider, or only tracked by hand)?
+- Q-008 · Which real notification channel runs in production: SMS via SMSLink.ro, email via Brevo, or both?
 
 ---
 
 ## Q-001 · Where is the full brief (`docs/brief.md`)?
-- **Status:** open
+- **Status:** answered 2026-12-16
 - **Blocks:** everything beyond the summary: entities, fields, flows
 - **Who answers:** The user
-- **Proposed answer:** The user will add `docs/brief.md`.
+- **Answer:** The brief is in `docs/brief.md`.
 
 ## Q-002 · What are the legal rules on hours (per student, instructor, day, car; theory vs practice)?
 - **Status:** open
@@ -43,9 +44,10 @@
 - **Proposed answer:** Playwright (D-007) once the app runs.
 
 ## Q-005 · Which runner does CI use: Graffino self-hosted (`[self-hosted, graffino]`) or GitHub-hosted (`ubuntu-latest`)?
-- **Status:** open
+- **Status:** answered 2026-12-16
 - **Blocks:** the CI workflow
 - **Who answers:** The user
+- **Answer:** CI runs on `ubuntu-latest` (GitHub-hosted), not self-hosted.
 
 ## Q-006 · What are the design tokens (colors, type, spacing) and any brand of the school?
 - **Status:** open
@@ -57,3 +59,8 @@
 - **Blocks:** the payments feature
 - **Who answers:** The user (brief)
 
+## Q-008 · Which real notification channel runs in production: SMS via SMSLink.ro, email via Brevo, or both?
+- **Status:** open
+- **Blocks:** the production notification sender (reminders, instructor cancellations)
+- **Who answers:** The user, after the interview with the school
+- **Proposed answer:** SMS via SMSLink.ro and/or email via Brevo, to confirm at the interview. Locally and in CI notifications stay on Mailpit or a fake channel (the user's note, not yet a decision).
