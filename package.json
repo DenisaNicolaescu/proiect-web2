@@ -16,7 +16,8 @@
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "migrate": "npm run migrate -w server",
-    "migrate:test": "npm run migrate:test -w server"
+    "migrate:test": "npm run migrate:test -w server",
+    "dev:server": "npm run dev -w server"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
