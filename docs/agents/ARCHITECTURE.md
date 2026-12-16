@@ -24,10 +24,10 @@ shared/ = types and validation used by both
 | Shared | `shared/` (planned) | shared types and schemas | client, server |
 
 ## Data flow, state, configuration
-Not written yet. Fill these when the first code exists (D-001 to D-009 give the choices).
+Not written yet. Fill these when the first code exists (D-001 to D-010 give the choices).
 
 ## Build, deploy, runtime
-Local: Docker Compose (Postgres, MinIO, Mailpit). CI: GitHub Actions. Deploy: see Q-003.
+Local: Docker Compose (Postgres, MinIO, Mailpit). CI: GitHub Actions (D-010). Deploy: see Q-003.
 
 ## Boundaries
 Sessions in Postgres with an httpOnly cookie (D-005). Three roles: student, instructor, admin.

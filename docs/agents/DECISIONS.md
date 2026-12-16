@@ -15,7 +15,8 @@
 - D-006 · Client: React + Vite, CSS variables, no Tailwind
 - D-007 · Tests: Vitest on a real Postgres, Playwright for end to end
 - D-008 · Documents in S3-compatible object storage
-- D-009 · Local environment and CI
+- D-009 · Local environment with Docker Compose
+- D-010 · CI on GitHub Actions as a merge gate
 
 ---
 
@@ -91,11 +92,21 @@
 - **Evidence:** user brief in the setup session (2026-12-16); will be in `docs/brief.md`
 - **Source:** user · confidence high
 
-## D-009 · Local environment and CI
+## D-009 · Local environment with Docker Compose
 - **Status:** approved
 - **Date:** 2026-12-16
-- **Rule:** Local services run with Docker Compose: Postgres, MinIO, Mailpit. CI runs on GitHub Actions from the first commit.
+- **Rule:** Local services run with Docker Compose: Postgres, MinIO, Mailpit. (CI is D-010.)
 - **Why:** Stated by the user.
 - **Rejected:** Not stated.
 - **Evidence:** user brief in the setup session (2026-12-16); will be in `docs/brief.md`
 - **Source:** user · confidence high
+
+## D-010 · CI on GitHub Actions as a merge gate
+- **Status:** approved
+- **Date:** 2026-12-16
+- **Rule:** CI runs on GitHub Actions on `ubuntu-latest` (GitHub-hosted) from the first day, on every push and every pull request. It runs lint, tests against a real PostgreSQL 16 (service container), `npm audit` and `python3 docs/agents/tools/ledger-lint.py`. Nothing merges into `main` while CI is red.
+- **Why:** On project P08 there was no CI and points were lost on the gate "at least 10 tests pass in CI". Real Postgres follows D-007.
+- **Rejected:** Self-hosted Graffino runner (Q-005); a mocked database in CI (D-007).
+- **Evidence:** user decision, 2026-12-16 (PROPOSAL approved); answer to Q-005. No workflow file exists yet.
+- **Source:** user · confidence high
+- **Owner note:** "No merge on red" also needs a branch protection setting on `main` in GitHub; set by the owner, not by the agent.

@@ -48,6 +48,7 @@
 - **Blocks:** the CI workflow
 - **Who answers:** The user
 - **Answer:** CI runs on `ubuntu-latest` (GitHub-hosted), not self-hosted.
+- **Recorded as:** D-010
 
 ## Q-006 · What are the design tokens (colors, type, spacing) and any brand of the school?
 - **Status:** open
