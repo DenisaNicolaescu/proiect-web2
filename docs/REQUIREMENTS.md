@@ -42,7 +42,7 @@ Sources: T-01 to T-04 from [brief.md](brief.md), "Cerințe tehnice specifice"; T
 | T-12 | Deploy live pe un URL public cu HTTPS | TODO | - | - | - |
 | T-13 | Repo public pe GitHub, minim 25 de commit-uri pe minim 8 zile diferite, mesaje descriptive | PARTIAL: public, still below both minimums | - | none; `git log --format=%ad --date=short \| sort \| uniq -c` | https://github.com/DenisaNicolaescu/proiect-web2/commits/main |
 | T-14 | README.md: ce face aplicația, rulare locală în 5 minute, variabile de mediu, o diagramă de arhitectură, ce e gata și ce nu | PARTIAL: no diagram, no list of what is done | `README.md:1` | none | - |
-| T-15 | SUBMISSION.md cu self-check-ul Definition of Done, în formatul din secțiunea 5 | TODO | - | - | - |
+| T-15 | SUBMISSION.md cu self-check-ul Definition of Done, în formatul din secțiunea 5 | PARTIAL: format in place, every item TODO | `SUBMISSION.md:1` | none | - |
 | T-16 | docs/agents/DECISIONS.md: minim 8 decizii D- aprobate | PARTIAL: 10 approved, no test | `docs/agents/DECISIONS.md:10` | none; CI step `ledger-lint.py` checks the format | - |
 | T-17 | AI_LOG.md: minim 10 intrări | TODO | - | - | - |
 | T-18 | Responsive și accesibil la nivel de bază: navigare din tastatură, label-uri pe inputuri, contrast decent | TODO | - | - | - |
@@ -91,7 +91,7 @@ the test, and the last green run on `main` as the live proof:
 | R-01 | The full catalogue rules are in the repo, with one row per requirement | OK | `docs/catalog-rules.md:1`, `docs/REQUIREMENTS.md:1` | none; checked by hand against the brief and catalogue section 2 | - |
 | R-02 | A first deploy is live and its URL is in the README | TODO | - | - | - |
 | R-03 | CI is green before the first feature | OK | `.github/workflows/ci.yml:1` | CI job `check` | [green run on main, 2026-12-17](https://github.com/DenisaNicolaescu/proiect-web2/actions/runs/50148654115) |
-| R-04 | SUBMISSION.md has a line of proof per Definition of Done item, updated in each pull request | TODO | - | - | - |
+| R-04 | SUBMISSION.md has a line of proof per Definition of Done item, updated in each pull request | PARTIAL: one line per item, no proof yet | `SUBMISSION.md:10` | - | - |
 | R-05 | Each interview notes the date, place, consent and at least 5 answers | TODO | - | - | - |
 | R-06 | The school validates the rule values by the middle of the project; who and when is logged | TODO | - | - | - |
 | R-07 | Commits in every week, at most about 30% of the work in the last one | TODO | - | - | - |
