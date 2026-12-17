@@ -115,10 +115,10 @@
 ## D-010 · CI on GitHub Actions as a merge gate
 - **Status:** approved
 - **Date:** 2026-12-16
-- **Confirmed:** 2026-12-16
-- **Rule:** CI runs on GitHub Actions on `ubuntu-latest` (GitHub-hosted) from the first day, on every push and every pull request. It runs lint, type-check, build, tests against a real PostgreSQL 16 (service container), `npm audit` and `python3 docs/agents/tools/ledger-lint.py`. Nothing merges into `main` while CI is red.
+- **Confirmed:** 2026-12-17
+- **Rule:** CI runs on GitHub Actions on `ubuntu-latest` (GitHub-hosted) from the first day, on every push and every pull request. It runs lint, type-check, build, tests against a real PostgreSQL 16 (service container), `npm audit`, `python3 docs/agents/tools/ledger-lint.py`, the deliverables check (`scripts/check-deliverables.sh`) and a 500 kB limit, before gzip, on the main client bundle. Nothing merges into `main` while CI is red.
 - **Why:** On project P08 there was no CI and points were lost on the gate "at least 10 tests pass in CI". Real Postgres follows D-007.
 - **Rejected:** Self-hosted Graffino runner (Q-005); a mocked database in CI (D-007).
-- **Evidence:** user decision, 2026-12-16 (PROPOSAL approved); answer to Q-005; type-check and build added by the user, 2026-12-16. Workflow: `.github/workflows/ci.yml`.
+- **Evidence:** user decision, 2026-12-16 (PROPOSAL approved); answer to Q-005; type-check and build added by the user, 2026-12-16; deliverables check and bundle limit added by the user, 2026-12-17 (PROPOSAL approved). Workflow: `.github/workflows/ci.yml`.
 - **Source:** user · confidence high
-- **Owner note:** "No merge on red" also needs a branch protection setting on `main` in GitHub; set by the owner, not by the agent.
+- **Enforced by:** the GitHub ruleset `main-ci` on `main`, set by the owner and active since 2026-12-17: a pull request is mandatory and the check `check` must pass before merging.

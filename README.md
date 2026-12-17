@@ -43,7 +43,8 @@ npm run build
 ```
 
 CI runs the same checks on every push and pull request, plus `npm audit`, the ledger
-lint and the deliverables check (`bash scripts/check-deliverables.sh`):
+lint, the deliverables check (`bash scripts/check-deliverables.sh`) and a 500 kB limit
+on the main client bundle, before gzip:
 [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ## Stop
