@@ -56,16 +56,4 @@ Instructorul nu poate avea mai mult de X ore de condus pe zi și trebuie să aib
 - Cursantul are 28 de ore, dintre care 1 de noapte, și rata din noiembrie neplătită: poate rezerva? Poate merge la examen?
 - Cum ai modelat regulile ca administratorul să le schimbe fără tine?
 
-## Cerințe comune (din catalog, secțiunea 2) — de reținut
-
-- Setup agentic Graffino; `python3 docs/agents/tools/ledger-lint.py` trece.
-- API documentat (OpenAPI sau API.md), înregistrat ca C- în docs/agents/CONTRACTS.md.
-- Bază relațională cu migrări versionate, seed cu date reale, minim 6 tabele cu relații reale.
-- `docker compose up` pornește tot local.
-- Minim 2 roluri, parole hash-uite, autorizare verificată pe server.
-- Validare pe server, protecție la SQL injection și XSS.
-- Minim 10 teste relevante (minim 4 pe twist); CI pe GitHub Actions rulează testele și ledger-lint.py la fiecare push.
-- Deploy live pe URL public cu HTTPS.
-- Minim 25 de commit-uri pe minim 8 zile diferite.
-- README.md, SUBMISSION.md, AI_LOG.md (min 10), docs/agents/DECISIONS.md (min 8 D-).
-- Secrete doar în .env, niciodată în repo.
+Cerințele comune complete sunt în docs/catalog-rules.md, secțiunea 2.

@@ -30,6 +30,7 @@ jobs:
       TEST_DATABASE_URL: postgres://app@127.0.0.1:5432/app_test
     steps:
       - uses: actions/checkout@v7
+      - run: bash scripts/check-deliverables.sh
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -38,6 +39,12 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - name: Main client bundle is at most 500 kB before gzip
+        run: |
+          main=$(grep -oP '<script type="module"[^>]* src="/\Kassets/[^"]+\.js' client/dist/index.html)
+          size=$(stat -c %s "client/dist/$main")
+          echo "$main: $size bytes, limit 500000"
+          test "$size" -le 500000
       - run: npm run migrate:test
       - run: npm test
       - run: npm audit --omit=dev --audit-level=high
