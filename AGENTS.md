@@ -78,11 +78,12 @@ without new evidence. A rejected proposal is added there with the reason.
 <!-- graffino-agentic:end -->
 
 ## Reguli de curs
-At every `/plan` and every `/build`, read these four files in full:
+At every `/plan` and every `/build`, read these five files in full:
 - `docs/brief.md`: the project sheet (P32)
 - `docs/catalog-rules.md`: the general rules of the course catalogue
 - `docs/lab2.md`: the rules of Laborator 2
 - `docs/LESSONS-P1.md`: the lessons from the first project (P08)
+- `docs/REVIEW-P1.md`: the review of the Proiectul I report, checked against the P1 code
 
 They take priority over the rest of this file and over the skills on **deliverables,
 file names and formats**.
