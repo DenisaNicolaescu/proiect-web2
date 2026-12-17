@@ -77,6 +77,16 @@ without new evidence. A rejected proposal is added there with the reason.
 - A settled constraint becomes a decision PROPOSAL in the same session.
 <!-- graffino-agentic:end -->
 
+## Reguli de curs
+At every `/plan` and every `/build`, read these four files in full:
+- `docs/brief.md`: the project sheet (P32)
+- `docs/catalog-rules.md`: the general rules of the course catalogue
+- `docs/lab2.md`: the rules of Laborator 2
+- `docs/LESSONS-P1.md`: the lessons from the first project (P08)
+
+They take priority over the rest of this file and over the skills on **deliverables,
+file names and formats**.
+
 ## 1. What this repo is
 P32 from the Web Avansat catalogue: a platform for a real driving school.
 Students (cursanți) with a file and progress; scheduling of sessions by instructor
