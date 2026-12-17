@@ -23,6 +23,7 @@
 ## D-001 · Monorepo: TypeScript with npm workspaces
 - **Status:** approved
 - **Date:** 2026-12-16
+- **Confirmed:** 2026-12-16
 - **Rule:** The repo is one TypeScript monorepo with npm workspaces `server/`, `client/`, `shared/`. Types and validation shared by both sides live in `shared/`.
 - **Why:** Same stack as the owner's P08 project; one place for types used by API and UI.
 - **Rejected:** Not stated.
@@ -32,6 +33,7 @@
 ## D-002 · No ORM: plain SQL with node-pg-migrate
 - **Status:** approved
 - **Date:** 2026-12-16
+- **Confirmed:** 2026-12-16
 - **Rule:** Database access and schema changes are plain SQL; migrations use `node-pg-migrate` with SQL. No ORM.
 - **Why:** Why: inferred — the scheduling and legal-hours rules need exact SQL control (constraints, exclusion). Same as P08.
 - **Rejected:** An ORM (not stated).
@@ -41,6 +43,7 @@
 ## D-003 · PostgreSQL 16 with btree_gist
 - **Status:** approved
 - **Date:** 2026-12-16
+- **Confirmed:** 2026-12-16
 - **Rule:** The database is PostgreSQL 16 with the `btree_gist` extension enabled.
 - **Why:** Why: inferred — `btree_gist` allows exclusion constraints that prevent overlapping bookings of one instructor or car. Not stated by the user.
 - **Rejected:** Not stated.
@@ -50,6 +53,7 @@
 ## D-004 · Server: Fastify with validation schemas
 - **Status:** approved
 - **Date:** 2026-12-16
+- **Confirmed:** 2026-12-16
 - **Rule:** The API is Node.js + Fastify. Every route declares validation schemas for its input.
 - **Why:** Stated by the user; reason not given.
 - **Rejected:** Not stated.
@@ -59,6 +63,7 @@
 ## D-005 · Auth: Postgres sessions, httpOnly cookie, scrypt
 - **Status:** approved
 - **Date:** 2026-12-16
+- **Confirmed:** 2026-12-16
 - **Rule:** Login uses sessions stored in Postgres, sent in an httpOnly cookie. Passwords are hashed with scrypt. Email goes through nodemailer.
 - **Why:** Why: inferred — server-side sessions can be revoked, and an httpOnly cookie is not readable by page scripts.
 - **Rejected:** Token-based auth (not stated).
@@ -68,6 +73,7 @@
 ## D-006 · Client: React + Vite, CSS variables, no Tailwind
 - **Status:** approved
 - **Date:** 2026-12-16
+- **Confirmed:** 2026-12-16
 - **Rule:** The client is React + Vite. Styling uses CSS variables (tokens). Tailwind is not used.
 - **Why:** Stated by the user; the design tokens live as CSS variables (see `docs/design/DESIGN.md`).
 - **Rejected:** Tailwind.
@@ -77,6 +83,7 @@
 ## D-007 · Tests: Vitest on a real Postgres, Playwright for end to end
 - **Status:** approved
 - **Date:** 2026-12-16
+- **Confirmed:** 2026-12-16
 - **Rule:** Server and data tests run with Vitest against a real PostgreSQL, never a mock. End-to-end tests use Playwright.
 - **Why:** Why: inferred — the rules live in SQL constraints, which a mock cannot test.
 - **Rejected:** Mocked database.
@@ -86,7 +93,9 @@
 ## D-008 · Documents in S3-compatible object storage
 - **Status:** approved
 - **Date:** 2026-12-16
+- **Confirmed:** 2026-12-16
 - **Rule:** Student documents are stored in S3-compatible object storage; MinIO runs locally.
+- **Note:** MinIO is postponed (user, 2026-12-16): it is not in `docker-compose.yml` yet. Its official images can no longer be pulled and the user declined the `pgsty/minio` fork. The solution, local and production, is Q-009.
 - **Why:** Stated by the user.
 - **Rejected:** Files in the database or on disk (not stated).
 - **Evidence:** user brief in the setup session (2026-12-16); will be in `docs/brief.md`
@@ -95,7 +104,9 @@
 ## D-009 · Local environment with Docker Compose
 - **Status:** approved
 - **Date:** 2026-12-16
+- **Confirmed:** 2026-12-16
 - **Rule:** Local services run with Docker Compose: Postgres, MinIO, Mailpit. (CI is D-010.)
+- **Note:** MinIO is postponed, see D-008 and Q-009. Compose starts the services only; the application's Dockerfile belongs to the deploy plan (user, 2026-12-16).
 - **Why:** Stated by the user.
 - **Rejected:** Not stated.
 - **Evidence:** user brief in the setup session (2026-12-16); will be in `docs/brief.md`
@@ -104,9 +115,10 @@
 ## D-010 · CI on GitHub Actions as a merge gate
 - **Status:** approved
 - **Date:** 2026-12-16
-- **Rule:** CI runs on GitHub Actions on `ubuntu-latest` (GitHub-hosted) from the first day, on every push and every pull request. It runs lint, tests against a real PostgreSQL 16 (service container), `npm audit` and `python3 docs/agents/tools/ledger-lint.py`. Nothing merges into `main` while CI is red.
+- **Confirmed:** 2026-12-16
+- **Rule:** CI runs on GitHub Actions on `ubuntu-latest` (GitHub-hosted) from the first day, on every push and every pull request. It runs lint, type-check, build, tests against a real PostgreSQL 16 (service container), `npm audit` and `python3 docs/agents/tools/ledger-lint.py`. Nothing merges into `main` while CI is red.
 - **Why:** On project P08 there was no CI and points were lost on the gate "at least 10 tests pass in CI". Real Postgres follows D-007.
 - **Rejected:** Self-hosted Graffino runner (Q-005); a mocked database in CI (D-007).
-- **Evidence:** user decision, 2026-12-16 (PROPOSAL approved); answer to Q-005. No workflow file exists yet.
+- **Evidence:** user decision, 2026-12-16 (PROPOSAL approved); answer to Q-005; type-check and build added by the user, 2026-12-16. Workflow: `.github/workflows/ci.yml`.
 - **Source:** user · confidence high
 - **Owner note:** "No merge on red" also needs a branch protection setting on `main` in GitHub; set by the owner, not by the agent.

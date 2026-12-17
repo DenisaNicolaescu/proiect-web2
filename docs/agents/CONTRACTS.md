@@ -9,12 +9,20 @@
 <!-- graffino-agentic:end -->
 
 ## Index
+- C-001 · GET /health · provided
 
 ---
 
 ## Provided
 
-None yet. The HTTP API between `client/` and `server/` becomes the first C- entry when its first route exists.
+### C-001 · GET /health
+- **Status:** approved
+- **Date:** 2026-12-16
+- **Confirmed:** 2026-12-16
+- **Interface:** `GET /health`, no input. `200 {"status":"ok","db":"ok"}` when Postgres answers `SELECT 1`; `503 {"status":"error","db":"down"}` when it refuses or does not answer in time (2 s to connect, 2 s for the query).
+- **Consumers:** none yet.
+- **Evidence:** `shared/src/health.ts`, `server/src/app.ts`, `server/test/health.test.ts`
+- **Source:** user · confidence high
 
 ## Consumed
 
