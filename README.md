@@ -42,8 +42,9 @@ npm run typecheck
 npm run build
 ```
 
-CI runs the same checks on every push and pull request, plus `npm audit` and the
-ledger lint: [.github/workflows/ci.yml](.github/workflows/ci.yml).
+CI runs the same checks on every push and pull request, plus `npm audit`, the ledger
+lint and the deliverables check (`bash scripts/check-deliverables.sh`):
+[.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ## Stop
 

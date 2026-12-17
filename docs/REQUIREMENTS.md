@@ -38,7 +38,7 @@ Sources: T-01 to T-04 from [brief.md](brief.md), "Cerințe tehnice specifice"; T
 | T-08 | Docker Compose local: baza de date și orice alt serviciu pornesc cu `docker compose up` | PARTIAL: Postgres and Mailpit; object storage waits for Q-009 | `docker-compose.yml:3` | none | - |
 | T-09 | Autentificare și autorizare: minim 2 roluri, parole hash-uite, sesiuni, rute protejate și verificate pe server | TODO | - | - | - |
 | T-10 | Validare pe server pentru orice input, mesaje de eroare utile, protecție la SQL injection și XSS | TODO | - | - | - |
-| T-11 | Minim 10 teste relevante, dintre care minim 4 pe twist; CI pe GitHub Actions rulează testele și `ledger-lint.py` la fiecare push | PARTIAL: 11 test cases in CI, none on the twist | `.github/workflows/ci.yml:42` | `server/test/` (3 files) | - |
+| T-11 | Minim 10 teste relevante, dintre care minim 4 pe twist; CI pe GitHub Actions rulează testele și `ledger-lint.py` la fiecare push | PARTIAL: 11 test cases in CI, none on the twist | `.github/workflows/ci.yml:43` | `server/test/` (3 files) | - |
 | T-12 | Deploy live pe un URL public cu HTTPS | TODO | - | - | - |
 | T-13 | Repo public pe GitHub, minim 25 de commit-uri pe minim 8 zile diferite, mesaje descriptive | PARTIAL: public, still below both minimums | - | none; `git log --format=%ad --date=short \| sort \| uniq -c` | https://github.com/DenisaNicolaescu/proiect-web2/commits/main |
 | T-14 | README.md: ce face aplicația, rulare locală în 5 minute, variabile de mediu, o diagramă de arhitectură, ce e gata și ce nu | PARTIAL: no diagram, no list of what is done | `README.md:1` | none | - |
@@ -46,7 +46,7 @@ Sources: T-01 to T-04 from [brief.md](brief.md), "Cerințe tehnice specifice"; T
 | T-16 | docs/agents/DECISIONS.md: minim 8 decizii D- aprobate | PARTIAL: 10 approved, no test | `docs/agents/DECISIONS.md:10` | none; CI step `ledger-lint.py` checks the format | - |
 | T-17 | AI_LOG.md: minim 10 intrări | TODO | - | - | - |
 | T-18 | Responsive și accesibil la nivel de bază: navigare din tastatură, label-uri pe inputuri, contrast decent | TODO | - | - | - |
-| T-19 | Secrete în .env, niciodată în repo | PARTIAL: `.env` is git-ignored and a missing variable stops the server; nothing scans for keys | `.gitignore:3`, `server/src/config.ts:12` | `refuses a missing or empty %s and names it` | - |
+| T-19 | Secrete în .env, niciodată în repo | PARTIAL: `.env` is git-ignored, CI fails if it is tracked, and a missing variable stops the server; nothing scans for keys | `.gitignore:3`, `scripts/check-deliverables.sh:33`, `server/src/config.ts:12` | `refuses a missing or empty %s and names it` | - |
 
 ## Twist
 
@@ -106,11 +106,11 @@ the test, and the last green run on `main` as the live proof:
 | R-16 | Every limit (hours per day, break, minimum hours, waiting interval) is tested on both sides of the boundary | TODO | - | - | - |
 | R-17 | Every "undo" restores the exact earlier state | TODO | - | - | - |
 | R-18 | Two simultaneous runs of the reminder job send one notification | TODO | - | - | - |
-| R-19 | Required files exist, are not empty and have the exact name, capitals included | TODO | - | - | - |
-| R-20 | No Markdown file links to a path on a local computer | TODO | - | - | - |
-| R-21 | No high or critical vulnerability in production packages, migrations included | OK | `.github/workflows/ci.yml:43`, `server/package.json:16` | CI step `npm audit --omit=dev --audit-level=high` | CI runs on main |
+| R-19 | Required files exist, are not empty and have the exact name, capitals included | OK | `scripts/check-deliverables.sh:25`, `.github/workflows/ci.yml:33` | CI step `check-deliverables.sh` | CI runs on main |
+| R-20 | No Markdown file links to a path on a local computer | OK | `scripts/check-deliverables.sh:39`, `.github/workflows/ci.yml:33` | CI step `check-deliverables.sh` | CI runs on main |
+| R-21 | No high or critical vulnerability in production packages, migrations included | OK | `.github/workflows/ci.yml:44`, `server/package.json:16` | CI step `npm audit --omit=dev --audit-level=high` | CI runs on main |
 | R-22 | The main client bundle stays under 500 kB before gzip | TODO | - | - | - |
-| R-23 | No ledger file passes the length limit of `ledger-lint.py` | PARTIAL: the lint runs in CI, but only warns about length | `.github/workflows/ci.yml:44` | CI step `ledger-lint.py` | CI runs on main |
+| R-23 | No ledger file passes the length limit of `ledger-lint.py` | PARTIAL: the lint runs in CI, but only warns about length | `.github/workflows/ci.yml:45` | CI step `ledger-lint.py` | CI runs on main |
 | R-24 | Distances on the map (PostGIS, duplicates under 50 m) | N/A: the brief has no maps or distances | - | - | - |
 | R-25 | Processed photos have no EXIF | N/A: the brief has no public photos; access to documents is T-03 | - | - | - |
 | R-26 | Dates around public holidays and Easter | N/A: no rule in the brief depends on holidays; if the interview brings one, it becomes a twist row | - | - | - |

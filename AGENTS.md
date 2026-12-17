@@ -122,6 +122,7 @@ Not defined yet: e2e and screenshots (Playwright, see Q-004).
 - `client/` React + Vite app, CSS variables
 - `shared/` types and validation shared by both
 - `docker/` files mounted by `docker-compose.yml` · `.github/workflows/` CI
+- `scripts/` checks that CI runs
 - `docs/agents/` ledger and guides · `docs/design/` design system · `docs/brief.md` requirements
 
 ## 4. Rules for this repo
