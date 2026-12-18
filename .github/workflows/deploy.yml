@@ -68,5 +68,6 @@ jobs:
             docker compose -f docker-compose.prod.yml exec -T caddy caddy reload --config /etc/caddy/Caddyfile
             docker image prune -f"
 
+      # Up to about 3 minutes: on the first deploy Caddy still has to get the certificate.
       - name: The live URL answers /health with 200
-        run: curl -fsS --retry 10 --retry-delay 3 --retry-all-errors "$URL/health"
+        run: curl -fsS --max-time 10 --retry 60 --retry-delay 3 --retry-max-time 180 --retry-all-errors "$URL/health"
