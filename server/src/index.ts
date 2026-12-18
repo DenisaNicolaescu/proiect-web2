@@ -14,4 +14,4 @@ function readConfigOrExit(): Config {
 const config = readConfigOrExit();
 const app = buildApp(createPool(config.databaseUrl), { logger: true });
 
-await app.listen({ port: config.port });
+await app.listen({ host: config.host, port: config.port });
