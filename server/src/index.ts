@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { buildApp } from './app.ts';
 import { loadConfig, type Config } from './config.ts';
 import { createPool } from './db.ts';
@@ -12,6 +13,8 @@ function readConfigOrExit(): Config {
 }
 
 const config = readConfigOrExit();
-const app = buildApp(createPool(config.databaseUrl), { logger: true });
+// In production the server also serves the client built by Vite; in development Vite serves it.
+const clientDir = config.production ? fileURLToPath(new URL('../../client/dist', import.meta.url)) : undefined;
+const app = buildApp(createPool(config.databaseUrl), { logger: true, clientDir });
 
-await app.listen({ port: config.port });
+await app.listen({ host: config.host, port: config.port });

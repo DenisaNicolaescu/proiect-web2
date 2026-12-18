@@ -3,6 +3,10 @@
 Platform for a driving school: students, instructors, cars, sessions, exams and
 instalments. "Start Auto" is a provisional name. Requirements: [docs/brief.md](docs/brief.md).
 
+Not live yet. The deploy pipeline is in the repo; the first deploy is pending. The live
+URL is added here only after the first deploy works. Setup, secrets and rollback:
+[docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## Run it locally
 
 You need Node.js 26 and Docker with Compose.

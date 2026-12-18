@@ -1,0 +1,4 @@
+# Caddy gets and renews the HTTPS certificate for this name on its own (ports 80 and 443).
+startauto.duckdns.org {
+	reverse_proxy web:3000
+}
