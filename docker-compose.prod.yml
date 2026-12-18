@@ -2,8 +2,16 @@
 # which exists only on the server. APP_IMAGE_TAG is the commit SHA that passed CI.
 name: startauto
 
+# Every service keeps at most 3 log files of 10 MB, so logs cannot fill the VM's disk.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   db:
+    logging: *logging
     image: postgres:16
     environment:
       POSTGRES_USER: app
@@ -20,6 +28,7 @@ services:
 
   # Runs the migrations once per deploy; web starts only if they succeed.
   migrate:
+    logging: *logging
     image: ghcr.io/denisanicolaescu/proiect-web2:${APP_IMAGE_TAG:?pass the commit SHA, see docs/DEPLOY.md}
     env_file: .env
     working_dir: /app/server
@@ -30,6 +39,7 @@ services:
     restart: "no"
 
   web:
+    logging: *logging
     image: ghcr.io/denisanicolaescu/proiect-web2:${APP_IMAGE_TAG:?pass the commit SHA, see docs/DEPLOY.md}
     env_file: .env
     depends_on:
@@ -45,6 +55,7 @@ services:
     restart: unless-stopped
 
   caddy:
+    logging: *logging
     image: caddy:2
     ports:
       - "80:80"
