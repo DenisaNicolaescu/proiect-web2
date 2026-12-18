@@ -99,7 +99,7 @@ the test, and the last green run on `main` as the live proof:
 | R-09 | Each API route is documented in the same pull request | PARTIAL: `GET /health` is contract C-001, no API documentation | `docs/agents/CONTRACTS.md:18` | - | - |
 | R-10 | Rate limits are kept in Postgres, so they survive a restart and work with several instances | TODO | - | - | - |
 | R-11 | Before submission, the main flow is done on the live URL with the test accounts, over the real week | TODO | - | - | - |
-| R-12 | Every response has a CSP and the other security headers | TODO | - | - | - |
+| R-12 | Every response has a CSP and the other security headers | PARTIAL: helmet sets CSP, HSTS and the other headers, tested on the page, `/health` and a 404; not yet on `main` (no CI run there) and not live | `server/src/app.ts:21` | `server/test/security-headers.test.ts:51` `%s has a CSP that allows only this origin`, `:61` `%s has HSTS for at least a year` | - |
 | R-13 | A test checks that every registered route appears in the API documentation | TODO | - | - | - |
 | R-14 | Every protected route returns 401 without a session and 403 to the wrong role | TODO | - | - | - |
 | R-15 | Registration and password reset answer the same for known and unknown emails | TODO | - | - | - |
