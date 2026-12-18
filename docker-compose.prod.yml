@@ -1,0 +1,61 @@
+# Production, on the VM (docs/DEPLOY.md). Secrets come from .env next to this file,
+# which exists only on the server. APP_IMAGE_TAG is the commit SHA that passed CI.
+name: startauto
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env, see docs/DEPLOY.md}
+      POSTGRES_DB: app
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "app", "-d", "app"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # Runs the migrations once per deploy; web starts only if they succeed.
+  migrate:
+    image: ghcr.io/denisanicolaescu/proiect-web2:${APP_IMAGE_TAG:?pass the commit SHA, see docs/DEPLOY.md}
+    env_file: .env
+    working_dir: /app/server
+    command: ["node", "../node_modules/node-pg-migrate/bin/node-pg-migrate.js", "up"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    image: ghcr.io/denisanicolaescu/proiect-web2:${APP_IMAGE_TAG:?pass the commit SHA, see docs/DEPLOY.md}
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  caddy_data:
