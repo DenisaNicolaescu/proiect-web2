@@ -26,8 +26,10 @@ VM (~/startauto):  caddy :80/:443 (HTTPS) → web :3000 → db (Postgres 16, vol
 
 ### 1. The VM on Azure
 1. In the Azure portal, with the Azure for Students subscription: create a virtual
-   machine, image **Ubuntu Server 24.04 LTS**, a small size (B1s or B2ats; check the
-   monthly price against your credit), authentication **SSH public key** (your own key).
+   machine, image **Ubuntu Server 24.04 LTS**, authentication **SSH public key** (your
+   own key), and an **x64** size: **B1s** or **B2ats** (check the monthly price against
+   your credit). The image is built for x64 only: an Arm size (a `p` in the name, such
+   as B2pts) starts no container and every one fails with `exec format error`.
 2. Public IP: **Static**, so the DNS name never goes stale.
 3. Network security group, inbound: **22** (SSH), **80** and **443** (HTTP, HTTPS).
    Port 22 stays open to everyone because GitHub runners have no fixed IP; login is
@@ -114,12 +116,13 @@ Settings → Secrets and variables → Actions → New repository secret (or `gh
 
 | Secret | Value |
 |---|---|
-| `DEPLOY_HOST` | `startauto.duckdns.org` (or the IP) |
+| `DEPLOY_HOST` | `startauto.duckdns.org`, the domain, never the IP: the pinned host key below is stored under this name |
 | `DEPLOY_USER` | `deploy` |
 | `DEPLOY_SSH_KEY` | the **private** key `~/.ssh/startauto-deploy`, whole file |
 | `DEPLOY_KNOWN_HOSTS` | the VM's host key line, see below |
 
-The host key is pinned, so the workflow refuses a server that is not yours:
+The host key is pinned, so the workflow refuses a server that is not yours. Scan it
+under the same name as `DEPLOY_HOST`, the domain:
 
 ```bash
 ssh-keyscan -t ed25519 startauto.duckdns.org           # on your machine: the line to store
