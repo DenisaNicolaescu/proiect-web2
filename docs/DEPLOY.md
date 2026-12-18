@@ -1,0 +1,166 @@
+# Deploy: https://startauto.duckdns.org
+
+The app runs on an Azure for Students VM (Ubuntu) with Docker Compose and Caddy
+(D-011), following the VPS recipe in [lab2.md](lab2.md), part A. Every push to `main`
+that passes CI is deployed automatically.
+
+```text
+GitHub: push to main → CI (ci.yml) green → Deploy (deploy.yml)
+          build the image → ghcr.io/denisanicolaescu/proiect-web2:<commit SHA>
+          SSH to the VM → copy docker-compose.prod.yml + Caddyfile → pull → up --wait
+          → curl https://startauto.duckdns.org/health must return 200
+
+VM (~/startauto):  caddy :80/:443 (HTTPS) → web :3000 → db (Postgres 16, volume pgdata)
+                   migrate: runs the migrations once per deploy; web starts only if they pass
+```
+
+| File | Role |
+|---|---|
+| [`Dockerfile`](../Dockerfile) | one image: the Fastify server, which also serves the built client; `NODE_ENV=production`, non-root user |
+| [`.dockerignore`](../.dockerignore) | keeps `.env*` (and docs, `node_modules`) out of the build, so the image holds no secret |
+| [`docker-compose.prod.yml`](../docker-compose.prod.yml) | `db`, `migrate`, `web`, `caddy`; volumes `pgdata` (the database) and `caddy_data` (certificates) |
+| [`Caddyfile`](../Caddyfile) | the domain and the proxy to `web:3000`; Caddy gets and renews the certificate |
+| [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) | the automatic deploy |
+
+## What you do once (the agent does not touch Azure, DuckDNS or the secrets)
+
+### 1. The VM on Azure
+1. In the Azure portal, with the Azure for Students subscription: create a virtual
+   machine, image **Ubuntu Server 24.04 LTS**, a small size (B1s or B2ats; check the
+   monthly price against your credit), authentication **SSH public key** (your own key).
+2. Public IP: **Static**, so the DNS name never goes stale.
+3. Network security group, inbound: **22** (SSH), **80** and **443** (HTTP, HTTPS).
+   Port 22 stays open to everyone because GitHub runners have no fixed IP; login is
+   by key only (no password).
+4. Cost Management → Budgets: a budget with an alert. If the credit runs out the VM
+   stops, and so does the live URL.
+
+### 2. Docker on the VM
+SSH in with your own key (`ssh <your-user>@<ip>`), then, from the
+[Docker documentation for Ubuntu](https://docs.docker.com/engine/install/ubuntu/):
+
+```bash
+sudo apt-get update && sudo apt-get install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" \
+  | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+With 1 GB of RAM (B1s), add a swap file so Postgres and Node fit:
+
+```bash
+sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile
+sudo mkswap /swapfile && sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```
+
+### 3. The `deploy` user
+A separate user for GitHub Actions. Being in the `docker` group is equivalent to root
+on this VM, so its key lives only in the repo secrets.
+
+```bash
+sudo adduser --disabled-password --gecos "" deploy
+sudo usermod -aG docker deploy
+sudo -u deploy mkdir -p /home/deploy/startauto /home/deploy/.ssh
+sudo chmod 700 /home/deploy/.ssh
+```
+
+On **your** machine, a key pair used only for deploys:
+
+```bash
+ssh-keygen -t ed25519 -N "" -C startauto-deploy -f ~/.ssh/startauto-deploy
+```
+
+Put the public part (`~/.ssh/startauto-deploy.pub`) on the VM, in
+`/home/deploy/.ssh/authorized_keys` (owner `deploy`, mode `600`).
+
+### 4. DuckDNS
+On duckdns.org: the subdomain **startauto**, with the VM's static IP. Check:
+`dig +short startauto.duckdns.org` returns the IP.
+
+### 5. The secrets on the server: `~/startauto/.env`
+Only here, never in the repo. As `deploy`:
+
+```bash
+cd /home/deploy/startauto
+pw=$(openssl rand -hex 32)          # hex: no character needs escaping in the URL
+cat > .env <<EOF
+POSTGRES_PASSWORD=$pw
+DATABASE_URL=postgres://app:$pw@db:5432/app
+HOST=0.0.0.0
+PORT=3000
+EOF
+chmod 600 .env
+unset pw
+```
+
+| Variable | Used by | Note |
+|---|---|---|
+| `POSTGRES_PASSWORD` | `db` | creates the user `app` the first time the volume is created; changing it later does not change the password in an existing volume |
+| `DATABASE_URL` | `migrate`, `web` | host `db` (the compose service) |
+| `HOST` | `web` | `0.0.0.0`, so Caddy reaches it inside the Docker network |
+| `PORT` | `web` | `3000`, the port in the `Caddyfile` |
+
+`NODE_ENV=production` is set in the image. `APP_IMAGE_TAG` is passed by the workflow at
+each deploy (the commit SHA). The server refuses to start, naming the variable,
+when a required one is missing: there are no default values in the code.
+
+### 6. The repo secrets on GitHub
+Settings → Secrets and variables → Actions → New repository secret (or `gh secret set`):
+
+| Secret | Value |
+|---|---|
+| `DEPLOY_HOST` | `startauto.duckdns.org` (or the IP) |
+| `DEPLOY_USER` | `deploy` |
+| `DEPLOY_SSH_KEY` | the **private** key `~/.ssh/startauto-deploy`, whole file |
+| `DEPLOY_KNOWN_HOSTS` | the VM's host key line, see below |
+
+The host key is pinned, so the workflow refuses a server that is not yours:
+
+```bash
+ssh-keyscan -t ed25519 startauto.duckdns.org           # on your machine: the line to store
+ssh <your-user>@<ip> ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub   # its fingerprint
+ssh-keyscan -t ed25519 startauto.duckdns.org | ssh-keygen -lf -          # must match the line above
+```
+
+### 7. The first deploy and the GHCR package
+1. Merge to `main`. CI runs, then **Deploy**. The image is pushed, but the first pull on
+   the VM fails: a new GHCR package is private.
+2. On GitHub: your profile → Packages → **proiect-web2** → Package settings → Change
+   visibility → **Public**. The image holds no secret (`.dockerignore` excludes `.env*`).
+3. Actions → Deploy → the failed run → **Re-run all jobs**.
+4. Check: `curl -sS https://startauto.duckdns.org/health` returns
+   `{"status":"ok","db":"ok"}`, and the page opens in a browser with a valid certificate.
+5. Only then add the live URL to `README.md`, and move T-12 and R-02 in
+   `docs/REQUIREMENTS.md` to OK with the live proof.
+
+## Every day
+
+- **Deploy:** merge into `main`. A red CI never deploys.
+- **Logs:** on the VM, in `~/startauto`:
+  `APP_IMAGE_TAG=x docker compose -f docker-compose.prod.yml logs -f web` (any value
+  for `APP_IMAGE_TAG` works for `logs` and `ps`; the compose file refuses to run without it).
+- **Which version is live:** `docker inspect startauto-web-1 --format '{{.Config.Image}}'`
+  shows the commit SHA.
+- **Rollback:** Actions → Deploy → the run of the earlier good commit → Re-run all jobs.
+  Or on the VM: `APP_IMAGE_TAG=<sha> docker compose -f docker-compose.prod.yml up -d --wait`.
+  Migrations are not rolled back: a migration that breaks data needs a new migration.
+- **Backup of the database** (the `pgdata` volume is the only copy):
+  `docker compose -f docker-compose.prod.yml exec -T db pg_dump -U app app > backup-$(date +%F).sql`,
+  then copy the file off the VM.
+- **Never** `docker compose down -v` on the VM: `-v` deletes the database.
+- **The morning of the presentation:** open the URL and `/health` (Lab 2, rule 9).
+
+## Not here yet
+
+- **Login, the production seed and `scripts/smoke.sh`** come with the login plan,
+  the next one: Lab 2 rule 8 (one test account per role, own passwords, not in the
+  repo) and the smoke test (`/health` 200, login page 200, protected route 401,
+  login of each test account).
+- **Documents:** Azure Blob Storage (D-012), set up when uploads are built.
+- **Background jobs** (the reminder one day before): a `worker` service in
+  `docker-compose.prod.yml` when the job exists (Lab 2, rule 6).
