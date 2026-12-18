@@ -14,9 +14,10 @@
 - D-005 · Auth: Postgres sessions, httpOnly cookie, scrypt
 - D-006 · Client: React + Vite, CSS variables, no Tailwind
 - D-007 · Tests: Vitest on a real Postgres, Playwright for end to end
-- D-008 · Documents in S3-compatible object storage
 - D-009 · Local environment with Docker Compose
 - D-010 · CI on GitHub Actions as a merge gate
+- D-011 · Hosting: Azure for Students VM with Docker Compose + Caddy, deploy from GitHub Actions
+- D-012 · Student documents in Azure Blob Storage, Azurite locally
 
 ---
 
@@ -90,23 +91,11 @@
 - **Evidence:** user brief in the setup session (2026-12-16); will be in `docs/brief.md`
 - **Source:** user · confidence high
 
-## D-008 · Documents in S3-compatible object storage
-- **Status:** approved
-- **Date:** 2026-12-16
-- **Confirmed:** 2026-12-16
-- **Rule:** Student documents are stored in S3-compatible object storage; MinIO runs locally.
-- **Note:** MinIO is postponed (user, 2026-12-16): it is not in `docker-compose.yml` yet. Its official images can no longer be pulled and the user declined the `pgsty/minio` fork. The solution, local and production, is Q-009.
-- **Why:** Stated by the user.
-- **Rejected:** Files in the database or on disk (not stated).
-- **Evidence:** user brief in the setup session (2026-12-16); will be in `docs/brief.md`
-- **Source:** user · confidence high
-
 ## D-009 · Local environment with Docker Compose
 - **Status:** approved
 - **Date:** 2026-12-16
-- **Confirmed:** 2026-12-16
-- **Rule:** Local services run with Docker Compose: Postgres, MinIO, Mailpit. (CI is D-010.)
-- **Note:** MinIO is postponed, see D-008 and Q-009. Compose starts the services only; the application's Dockerfile belongs to the deploy plan (user, 2026-12-16).
+- **Rule:** Local services run with Docker Compose: Postgres, Azurite (D-012), Mailpit. (CI is D-010.)
+- **Note:** Azurite replaces MinIO (D-012, user, 2026-12-18); it is added to `docker-compose.yml` with the first upload. Compose starts the services only; the application's `Dockerfile` and `docker-compose.prod.yml` belong to the deploy (D-011).
 - **Why:** Stated by the user.
 - **Rejected:** Not stated.
 - **Evidence:** user brief in the setup session (2026-12-16); will be in `docs/brief.md`
@@ -122,3 +111,23 @@
 - **Evidence:** user decision, 2026-12-16 (PROPOSAL approved); answer to Q-005; type-check and build added by the user, 2026-12-16; deliverables check and bundle limit added by the user, 2026-12-17 (PROPOSAL approved). Workflow: `.github/workflows/ci.yml`.
 - **Source:** user · confidence high
 - **Enforced by:** the GitHub ruleset `main-ci` on `main`, set by the owner and active since 2026-12-17: a pull request is mandatory and the check `check` must pass before merging.
+
+## D-011 · Hosting: Azure for Students VM with Docker Compose + Caddy, deploy from GitHub Actions
+- **Status:** approved
+- **Date:** 2026-12-18
+- **Confirmed:** 2026-12-18
+- **Rule:** Production runs on an Azure for Students VM (Ubuntu) with Docker Compose and Caddy (automatic HTTPS) at https://startauto.duckdns.org. The image is built in GitHub Actions, tagged with the commit SHA (the version source; no semver) and pushed to GHCR (public package). After CI passes on a push to `main`, `deploy.yml` connects over SSH with a pinned host key and runs compose pull and up; migrations run in the one-shot `migrate` service before `web` starts. Branches: `main` plus feature branches merged by pull request (ruleset `main-ci`). Release = merge to `main`. Secrets live only in `~/startauto/.env` on the VM.
+- **Why:** The live URL is a gate (Lab 2, part A; `docs/LESSONS-P1.md` #2). A VM keeps the database, a future worker and the reminder job on one server with a persistent disk; Azure for Students needs no card.
+- **Rejected:** Render (free web services sleep, ephemeral disk); Vercel + Neon (no permanent worker for the reminder); AWS Lightsail (credit and card); tunnels to the laptop (forbidden by Lab 2).
+- **Evidence:** user decision, 2026-12-18 (PROPOSAL approved, closes Q-003). `Dockerfile`, `docker-compose.prod.yml`, `Caddyfile`, `.github/workflows/deploy.yml`, `docs/DEPLOY.md`.
+- **Source:** user · confidence high
+
+## D-012 · Student documents in Azure Blob Storage, Azurite locally
+- **Status:** approved
+- **Date:** 2026-12-18
+- **Confirmed:** 2026-12-18
+- **Rule:** Student documents are stored in Azure Blob Storage, in a private container. Locally Azurite (the official Microsoft emulator) runs in `docker-compose.yml`. Files are reached only through the server, after the authorization check (student and admin only).
+- **Why:** The brief asks for documents in object storage. Blob Storage lives apart from the VM (replicated), while a Docker volume dies with the VM and does not meet the brief word for word. MinIO can no longer be pulled (Q-009).
+- **Rejected:** A Docker volume on the VM (not object storage, single copy); S3-compatible storage with MinIO (D-008: images unavailable, the `pgsty/minio` fork declined).
+- **Evidence:** user decision, 2026-12-18 (PROPOSAL approved, supersedes D-008, closes Q-009). No code yet: nothing is uploaded.
+- **Source:** user · confidence high
