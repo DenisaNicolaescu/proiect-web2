@@ -1,4 +1,5 @@
 import { healthResponseSchema, type HealthDown, type HealthUp } from '@start-auto/shared/health';
+import fastifyHelmet from '@fastify/helmet';
 import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance } from 'fastify';
 import type pg from 'pg';
@@ -14,6 +15,10 @@ export interface AppOptions {
 
 export function buildApp(pool: pg.Pool, options: AppOptions = {}): FastifyInstance {
   const app = Fastify({ logger: options.logger ?? false });
+
+  // Security headers on every response (Lab 2, part F); helmet's defaults include a
+  // CSP that allows only this origin and HSTS for one year.
+  app.register(fastifyHelmet);
 
   if (options.clientDir) {
     app.register(fastifyStatic, { root: options.clientDir });
