@@ -115,11 +115,10 @@
 ## D-011 · Hosting: Azure for Students VM with Docker Compose + Caddy, deploy from GitHub Actions
 - **Status:** approved
 - **Date:** 2026-12-18
-- **Confirmed:** 2026-12-18
 - **Rule:** Production runs on an Azure for Students VM (Ubuntu) with Docker Compose and Caddy (automatic HTTPS) at https://startauto.duckdns.org. The image is built in GitHub Actions, tagged with the commit SHA (the version source; no semver) and pushed to GHCR (public package). After CI passes on a push to `main`, `deploy.yml` connects over SSH with a pinned host key and runs compose pull and up; migrations run in the one-shot `migrate` service before `web` starts. Branches: `main` plus feature branches merged by pull request (ruleset `main-ci`). Release = merge to `main`. Secrets live only in `~/startauto/.env` on the VM.
 - **Why:** The live URL is a gate (Lab 2, part A; `docs/LESSONS-P1.md` #2). A VM keeps the database, a future worker and the reminder job on one server with a persistent disk; Azure for Students needs no card.
 - **Rejected:** Render (free web services sleep, ephemeral disk); Vercel + Neon (no permanent worker for the reminder); AWS Lightsail (credit and card); tunnels to the laptop (forbidden by Lab 2).
-- **Evidence:** user decision, 2026-12-18 (PROPOSAL approved, closes Q-003). `Dockerfile`, `docker-compose.prod.yml`, `Caddyfile`, `.github/workflows/deploy.yml`, `docs/DEPLOY.md`.
+- **Evidence:** user decision, 2026-12-18 (PROPOSAL approved, closes Q-003). `Dockerfile`, `docker-compose.prod.yml`, `caddy/Caddyfile`, `.github/workflows/deploy.yml`, `docs/DEPLOY.md`.
 - **Source:** user · confidence high
 
 ## D-012 · Student documents in Azure Blob Storage, Azurite locally

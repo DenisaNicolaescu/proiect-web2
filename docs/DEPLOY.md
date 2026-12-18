@@ -7,7 +7,7 @@ that passes CI is deployed automatically.
 ```text
 GitHub: push to main → CI (ci.yml) green → Deploy (deploy.yml)
           build the image → ghcr.io/denisanicolaescu/proiect-web2:<commit SHA>
-          SSH to the VM → copy docker-compose.prod.yml + Caddyfile → pull → up --wait
+          SSH to the VM → copy docker-compose.prod.yml + caddy/ → pull → up --wait
           → curl https://startauto.duckdns.org/health must return 200
 
 VM (~/startauto):  caddy :80/:443 (HTTPS) → web :3000 → db (Postgres 16, volume pgdata)
@@ -19,7 +19,7 @@ VM (~/startauto):  caddy :80/:443 (HTTPS) → web :3000 → db (Postgres 16, vol
 | [`Dockerfile`](../Dockerfile) | one image: the Fastify server, which also serves the built client; `NODE_ENV=production`, non-root user |
 | [`.dockerignore`](../.dockerignore) | keeps `.env*` (and docs, `node_modules`) out of the build, so the image holds no secret |
 | [`docker-compose.prod.yml`](../docker-compose.prod.yml) | `db`, `migrate`, `web`, `caddy`; volumes `pgdata` (the database) and `caddy_data` (certificates) |
-| [`Caddyfile`](../Caddyfile) | the domain and the proxy to `web:3000`; Caddy gets and renews the certificate |
+| [`caddy/Caddyfile`](../caddy/Caddyfile) | the domain and the proxy to `web:3000`; Caddy gets and renews the certificate. The `caddy/` folder is mounted, not the file, so `caddy reload` sees a changed file |
 | [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) | the automatic deploy |
 
 ## What you do once (the agent does not touch Azure, DuckDNS or the secrets)

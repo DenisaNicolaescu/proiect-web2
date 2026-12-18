@@ -54,12 +54,12 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
-      - name: Copy the compose file and Caddyfile, then pull and start
+      - name: Copy the compose file and the caddy folder, then pull and start
         env:
           TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
         run: |
           ssh_opts=(-i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o BatchMode=yes)
-          scp "${ssh_opts[@]}" docker-compose.prod.yml Caddyfile "$TARGET:startauto/"
+          scp "${ssh_opts[@]}" -r docker-compose.prod.yml caddy "$TARGET:startauto/"
           ssh "${ssh_opts[@]}" "$TARGET" "set -e
             cd startauto
             export APP_IMAGE_TAG=$SHA
