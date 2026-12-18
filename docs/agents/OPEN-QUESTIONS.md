@@ -21,6 +21,7 @@
 - Q-010 · Should the app and the migrations connect to Postgres as a user without superuser rights?
 - Q-011 · How are production database backups made, kept and tested?
 - Q-012 · How is the deploy workflow checked before it reaches `main`?
+- Q-013 · Which proxy does Fastify trust (`trustProxy`) once login exists?
 
 ---
 
@@ -99,3 +100,9 @@
 - **Blocks:** confidence in the first deploy and in later changes to `deploy.yml`
 - **Who answers:** The user
 - **Context:** `deploy.yml` runs on `workflow_run`, which GitHub starts only from the default branch, so its first real run is after the merge. Checked before the merge, 2026-12-18: the YAML parses; the image and `docker-compose.prod.yml` ran locally over HTTP; `actionlint` was not run (blocked in the build session). A failed first run is fixed through a pull request.
+
+## Q-013 · Which proxy does Fastify trust (`trustProxy`) once login exists?
+- **Status:** open
+- **Blocks:** the login plan: Secure cookies and the rate limit by client IP
+- **Who answers:** The user, in the login plan
+- **Context:** In production every request reaches Fastify through Caddy, so without `trustProxy` Fastify sees Caddy's address as the client IP and `http` as the protocol. Today nothing reads either, so the code does not set it (user, 2026-12-18). The login plan decides the value (for example only the Docker network's Caddy) and tests it.
