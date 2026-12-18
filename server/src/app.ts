@@ -1,12 +1,23 @@
 import { healthResponseSchema, type HealthDown, type HealthUp } from '@start-auto/shared/health';
+import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance } from 'fastify';
 import type pg from 'pg';
 
 // pg supports a timeout per query; @types/pg does not list it.
 const healthQuery: pg.QueryConfig & { query_timeout: number } = { text: 'SELECT 1', query_timeout: 2_000 };
 
-export function buildApp(pool: pg.Pool, options: { logger: boolean } = { logger: false }): FastifyInstance {
-  const app = Fastify({ logger: options.logger });
+export interface AppOptions {
+  logger?: boolean;
+  /** Folder of the client built by Vite, served at /. Given only in production. */
+  clientDir?: string;
+}
+
+export function buildApp(pool: pg.Pool, options: AppOptions = {}): FastifyInstance {
+  const app = Fastify({ logger: options.logger ?? false });
+
+  if (options.clientDir) {
+    app.register(fastifyStatic, { root: options.clientDir });
+  }
 
   // An idle connection that drops emits "error"; without a listener it stops the process.
   pool.on('error', (error) => app.log.error(error, 'idle database connection lost'));
