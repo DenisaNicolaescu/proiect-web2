@@ -25,6 +25,9 @@ env:
 jobs:
   deploy:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    # The four DEPLOY_* secrets live in this environment, which only main may use
+    # (docs/DEPLOY.md, step 6): a workflow on another branch cannot read them.
+    environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -71,3 +74,7 @@ jobs:
       # Up to about 3 minutes: on the first deploy Caddy still has to get the certificate.
       - name: The live URL answers /health with 200
         run: curl -fsS --max-time 10 --retry 60 --retry-delay 3 --retry-max-time 180 --retry-all-errors "$URL/health"
+
+      # /health does not prove the client is served: a missing client/dist still gives 200 there.
+      - name: The live URL answers / with 200
+        run: curl -fsS -o /dev/null --max-time 10 --retry 5 --retry-delay 3 --retry-all-errors "$URL/"

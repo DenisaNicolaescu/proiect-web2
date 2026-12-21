@@ -8,7 +8,7 @@ that passes CI is deployed automatically.
 GitHub: push to main → CI (ci.yml) green → Deploy (deploy.yml)
           build the image → ghcr.io/denisanicolaescu/proiect-web2:<commit SHA>
           SSH to the VM → copy docker-compose.prod.yml + caddy/ → pull → up --wait
-          → curl https://startauto.duckdns.org/health must return 200
+          → curl https://startauto.duckdns.org/health and / must both return 200
 
 VM (~/startauto):  caddy :80/:443 (HTTPS) → web :3000 → db (Postgres 16, volume pgdata)
                    migrate: runs the migrations once per deploy; web starts only if they pass
@@ -111,8 +111,21 @@ unset pw
 each deploy (the commit SHA). The server refuses to start, naming the variable,
 when a required one is missing: there are no default values in the code.
 
-### 6. The repo secrets on GitHub
-Settings → Secrets and variables → Actions → New repository secret (or `gh secret set`):
+### 6. The deploy secrets on GitHub, in the `production` environment
+The secrets go in an environment that only `main` may use, not in the repository
+secrets: a workflow pushed on any other branch could read a repository secret, and
+with it get a shell on the VM.
+
+1. Settings → Environments → **New environment** → `production`.
+2. Deployment branches and tags → **Selected branches and tags** → add the rule `main`.
+3. In the environment: **Environment secrets** → Add secret, for each of the four below
+   (or `gh secret set <NAME> --env production`).
+4. Settings → Secrets and variables → Actions: delete any `DEPLOY_*` **repository**
+   secret left from before. A job that uses an environment also sees the repository
+   secrets, so a leftover copy stays readable from every branch.
+
+`deploy.yml` names the environment (`environment: production`), so the job gets these
+secrets only when it runs from `main`.
 
 | Secret | Value |
 |---|---|
@@ -138,6 +151,7 @@ ssh-keyscan -t ed25519 startauto.duckdns.org | ssh-keygen -lf -          # must 
 3. Actions → Deploy → the failed run → **Re-run all jobs**.
 4. Check: `curl -sS https://startauto.duckdns.org/health` returns
    `{"status":"ok","db":"ok"}`, and the page opens in a browser with a valid certificate.
+   The workflow's last two steps check `/health` and `/` (200) after every deploy.
 5. Only then add the live URL to `README.md`, and move T-12 and R-02 in
    `docs/REQUIREMENTS.md` to OK with the live proof.
 
