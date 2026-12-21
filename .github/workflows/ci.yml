@@ -1,7 +1,9 @@
 name: CI
 
 on:
+  # Branches only: a tag push (even one named main) runs no CI, so it cannot start a deploy.
   push:
+    branches: ['**']
   pull_request:
 
 permissions:
