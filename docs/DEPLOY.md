@@ -36,6 +36,15 @@ VM (~/startauto):  caddy :80/:443 (HTTPS) → web :3000 → db (Postgres 16, vol
    by key only (no password).
 4. Cost Management → Budgets: a budget with an alert. If the credit runs out the VM
    stops, and so does the live URL.
+5. The VM's host key fingerprint, read through Azure and not over SSH, so a machine in
+   the middle cannot fake it: the VM → Operations → **Run command** → **RunShellScript**:
+
+   ```bash
+   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+   ```
+
+   Write down the `SHA256:…` value. On your first `ssh`, accept the key only if the
+   fingerprint it shows is this one.
 
 ### 2. Docker on the VM
 SSH in with your own key (`ssh <your-user>@<ip>`), then, from the
@@ -78,7 +87,17 @@ ssh-keygen -t ed25519 -N "" -C startauto-deploy -f ~/.ssh/startauto-deploy
 ```
 
 Put the public part (`~/.ssh/startauto-deploy.pub`) on the VM, in
-`/home/deploy/.ssh/authorized_keys` (owner `deploy`, mode `600`).
+`/home/deploy/.ssh/authorized_keys` (owner `deploy`, mode `600`), as one line that
+starts with `restrict`:
+
+```text
+restrict ssh-ed25519 AAAA… startauto-deploy
+```
+
+`restrict` turns off port, agent and X11 forwarding and the terminal (PTY) for this key:
+if it leaks, it gives no interactive shell and no tunnel into the VM. The deploy needs
+none of them: `scp` and the commands that `ssh` runs (`docker compose … exec -T`, without
+a terminal) still work.
 
 ### 4. DuckDNS
 On duckdns.org: the subdomain **startauto**, with the VM's static IP. Check:
@@ -135,13 +154,15 @@ secrets only when it runs from `main`.
 | `DEPLOY_KNOWN_HOSTS` | the VM's host key line, see below |
 
 The host key is pinned, so the workflow refuses a server that is not yours. Scan it
-under the same name as `DEPLOY_HOST`, the domain:
+under the same name as `DEPLOY_HOST`, the domain, and check it against the fingerprint
+from Azure (section 1, item 5), not against one read over SSH:
 
 ```bash
-ssh-keyscan -t ed25519 startauto.duckdns.org           # on your machine: the line to store
-ssh <your-user>@<ip> ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub   # its fingerprint
-ssh-keyscan -t ed25519 startauto.duckdns.org | ssh-keygen -lf -          # must match the line above
+ssh-keyscan -t ed25519 startauto.duckdns.org                 # on your machine: the line to store
+ssh-keyscan -t ed25519 startauto.duckdns.org | ssh-keygen -lf -   # must show the SHA256 from Run command
 ```
+
+Store the line only if the two fingerprints match.
 
 ### 7. The first deploy and the GHCR package
 1. Merge to `main`. CI runs, then **Deploy**. The image is pushed, but the first pull on
