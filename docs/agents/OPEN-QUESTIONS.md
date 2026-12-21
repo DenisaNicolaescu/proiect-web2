@@ -22,6 +22,9 @@
 - Q-011 · How are production database backups made, kept and tested?
 - Q-012 · How is the deploy workflow checked before it reaches `main`?
 - Q-013 · Which proxy does Fastify trust (`trustProxy`) once login exists?
+- Q-014 · How does a deploy avoid putting an older commit live after a newer one?
+- Q-015 · Should CI build the production image on every pull request?
+- Q-016 · Which paths does the server answer with `index.html`, so a deep link reloads?
 
 ---
 
@@ -106,3 +109,21 @@
 - **Blocks:** the login plan: Secure cookies and the rate limit by client IP
 - **Who answers:** The user, in the login plan
 - **Context:** In production every request reaches Fastify through Caddy, so without `trustProxy` Fastify sees Caddy's address as the client IP and `http` as the protocol. Today nothing reads either, so the code does not set it (user, 2026-12-18). The login plan decides the value (for example only the Docker network's Caddy) and tests it.
+
+## Q-014 · How does a deploy avoid putting an older commit live after a newer one?
+- **Status:** open
+- **Blocks:** the guarantee that the live site is the latest commit on `main`
+- **Who answers:** The user
+- **Context:** `deploy.yml` runs one deploy at a time (`concurrency: deploy`, `cancel-in-progress: false`), in the order the CI runs finish, not in commit order. If two merges land close together and the older commit's CI finishes last, its SHA deploys after the newer one, the live site goes back, and the run is green. Found in the review of PR #6 (2026-12-21); the user chose not to fix it in that PR.
+
+## Q-015 · Should CI build the production image on every pull request?
+- **Status:** open
+- **Blocks:** finding a broken `Dockerfile` or image before the merge
+- **Who answers:** The user
+- **Context:** CI (`ci.yml`) never runs `docker build`; only `deploy.yml` builds the image, after the merge to `main`. A broken `Dockerfile`, a wrong `COPY` path or a missing runtime dependency shows up only when the deploy fails. Found in the review of PR #6 (2026-12-21). Related: Q-012.
+
+## Q-016 · Which paths does the server answer with `index.html`, so a deep link reloads?
+- **Status:** open
+- **Blocks:** the login plan: the first client routes
+- **Who answers:** The user, in the login plan
+- **Context:** In production `@fastify/static` serves only the files in `client/dist` (`server/src/app.ts`); an unknown path returns 404. Today the client is one page, so nothing breaks. Once it has its own routes, reloading a deep link (for example `/programari`) returns 404 unless the server sends `index.html` for client paths while API paths keep their 404. Found in the review of PR #6 (2026-12-21).

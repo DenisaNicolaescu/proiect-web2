@@ -8,6 +8,7 @@
 ## Index
 - PATTERN-001 · Server tests: inject into buildApp, on the separate test database · candidate
 - PATTERN-002 · Configuration: required variables, no defaults, in code and in compose · candidate
+- PATTERN-003 · Clean shutdown: close on SIGTERM and SIGINT, init in the container · candidate
 
 ---
 
@@ -25,3 +26,10 @@
 - **How:** Every setting the server needs is read in `loadConfig` and is required: a missing or empty one throws, naming the variable, and the process exits before it listens. No `process.env.X || '...'`. Compose files interpolate with `${VAR:?message}`, so a missing secret or image tag stops `docker compose` instead of running with an empty value. Non-secret facts of the image (`NODE_ENV=production`) are set in the `Dockerfile`; secrets only in the server's `.env`.
 - **Example:** `server/src/config.ts`, `server/test/config.test.ts`, `docker-compose.prod.yml`, `docker-compose.yml`
 - **Source:** Lab 2 part A rule 4 and part F; deploy plan (user, 2026-12-18)
+
+## PATTERN-003 · Clean shutdown: close on SIGTERM and SIGINT, init in the container
+- **Status:** candidate
+- **Date:** 2026-12-21
+- **How:** A long-running Node process handles `SIGTERM` and `SIGINT` once: it closes the Fastify app (requests in progress finish), then ends the database pool, and lets the process exit by itself with code 0; no `process.exit`. Every Node service in `docker-compose.prod.yml` has `init: true`, so PID 1 passes signals on. The test starts the real entry point as a child process, sends the signal after a query, and expects exit code 0 and no killing signal.
+- **Example:** `server/src/index.ts`, `server/test/shutdown.test.ts`, `docker-compose.prod.yml`
+- **Source:** review of PR #6, finding #3 (user, 2026-12-21)
