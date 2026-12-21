@@ -30,6 +30,8 @@ services:
   migrate:
     logging: *logging
     image: ghcr.io/denisanicolaescu/proiect-web2:${APP_IMAGE_TAG:?pass the commit SHA, see docs/DEPLOY.md}
+    # A small init as PID 1 passes signals on to Node (PID 1 ignores those it has no handler for).
+    init: true
     env_file: .env
     working_dir: /app/server
     command: ["node", "../node_modules/node-pg-migrate/bin/node-pg-migrate.js", "up"]
@@ -41,6 +43,7 @@ services:
   web:
     logging: *logging
     image: ghcr.io/denisanicolaescu/proiect-web2:${APP_IMAGE_TAG:?pass the commit SHA, see docs/DEPLOY.md}
+    init: true
     env_file: .env
     depends_on:
       db:
