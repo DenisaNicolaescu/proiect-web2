@@ -104,6 +104,7 @@
 ## D-010 · CI on GitHub Actions as a merge gate
 - **Status:** approved
 - **Date:** 2026-12-16
+- **Confirmed:** 2026-12-23
 - **Rule:** CI runs on GitHub Actions on `ubuntu-latest` (GitHub-hosted) from the first day, on every push to a branch and every pull request; a tag push runs no CI, so it cannot start a deploy. It runs lint, type-check, build, tests against a real PostgreSQL 16 (service container), `npm audit`, `python3 docs/agents/tools/ledger-lint.py`, the deliverables check (`scripts/check-deliverables.sh`) and a 500 kB limit, before gzip, on the main client bundle. Nothing merges into `main` while CI is red.
 - **Why:** On project P08 there was no CI and points were lost on the gate "at least 10 tests pass in CI". Real Postgres follows D-007.
 - **Rejected:** Self-hosted Graffino runner (Q-005); a mocked database in CI (D-007).
