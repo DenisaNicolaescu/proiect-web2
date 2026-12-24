@@ -93,15 +93,18 @@ P32 from the Web Avansat catalogue: a platform for a real driving school.
 Students (cursanți) with a file and progress; scheduling of sessions by instructor
 and car; legal rules on hours; exams; payments in instalments.
 Roles: student, instructor, admin. The full brief is `docs/brief.md`.
-Built so far: the scaffold (health route, first migration, placeholder page, CI).
+Built so far: the scaffold (health route, first migration, placeholder page, CI) and the
+deploy pipeline (`docs/DEPLOY.md`, D-011).
 
 ## 2. Stack and commands
 TypeScript, npm workspaces (`server/`, `client/`, `shared/`). Server: Node.js +
 Fastify with validation schemas, PostgreSQL 16 (`btree_gist`), `node-pg-migrate`
 with plain SQL (no ORM), Postgres sessions with an httpOnly cookie, scrypt,
-nodemailer. Client: React + Vite, CSS variables, no Tailwind. Documents in
-S3-compatible object storage (not set up yet: Q-009). Tests: Vitest on a real Postgres,
-Playwright (not set up yet). Local Docker Compose: Postgres, Mailpit. CI: GitHub Actions.
+nodemailer. Client: React + Vite, CSS variables, no Tailwind. Documents in Azure
+Blob Storage, Azurite locally (D-012, not set up yet). Tests: Vitest on a real
+Postgres, Playwright (not set up yet). Local Docker Compose: Postgres, Mailpit.
+CI: GitHub Actions. Production: Azure VM with Docker Compose + Caddy, image on GHCR
+(D-011).
 TypeScript stays on 6.0 until `typescript-eslint` supports 7.
 
 Run from the repo root, on Node 26, with `.env` copied from `.env.example`:
@@ -114,6 +117,7 @@ Run from the repo root, on Node 26, with `.env` copied from `.env.example`:
 | Dev | `npm run dev:server` · `npm run dev:client` |
 | Test (Vitest) | `npm test` |
 | Lint · type-check · build | `npm run lint` · `npm run typecheck` · `npm run build` |
+| Production image | `docker build -t startauto:local .` (deploy itself is automatic: `docs/DEPLOY.md`) |
 
 Not defined yet: e2e and screenshots (Playwright, see Q-004).
 
@@ -132,8 +136,10 @@ Not defined yet: e2e and screenshots (Playwright, see Q-004).
 - Secrets live in env files that are git-ignored; commit only `.env.example`.
 
 ## 5. Release
-Not decided: see Q-003 (branches, versioning, deploy). Nobody pushes, tags or
-deploys without the user's go.
+D-011: feature branches merged into `main` by pull request; a merge to `main` that
+passes CI deploys automatically to https://startauto.duckdns.org (`deploy.yml`). The
+version is the commit SHA (image tag on GHCR). Steps and rollback: `docs/DEPLOY.md`.
+Nobody pushes, merges or deploys without the user's go.
 
 ## 6. Definition of done
 - `npm test` passes.

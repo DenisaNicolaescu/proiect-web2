@@ -39,7 +39,7 @@ Sources: T-01 to T-04 from [brief.md](brief.md), "Cerințe tehnice specifice"; T
 | T-09 | Autentificare și autorizare: minim 2 roluri, parole hash-uite, sesiuni, rute protejate și verificate pe server | TODO | - | - | - |
 | T-10 | Validare pe server pentru orice input, mesaje de eroare utile, protecție la SQL injection și XSS | TODO | - | - | - |
 | T-11 | Minim 10 teste relevante, dintre care minim 4 pe twist; CI pe GitHub Actions rulează testele și `ledger-lint.py` la fiecare push | PARTIAL: 11 test cases in CI, none on the twist | `.github/workflows/ci.yml:49` | `server/test/` (3 files) | - |
-| T-12 | Deploy live pe un URL public cu HTTPS | TODO | - | - | - |
+| T-12 | Deploy live pe un URL public cu HTTPS | PARTIAL: the pipeline is in the repo, not deployed yet (the VM and the secrets are set up by the owner) | `Dockerfile:1`, `docker-compose.prod.yml:1`, `caddy/Caddyfile:2`, `.github/workflows/deploy.yml:1` | `serves index.html at / when a client folder is given`; deploy step `The live URL answers /health with 200` | - |
 | T-13 | Repo public pe GitHub, minim 25 de commit-uri pe minim 8 zile diferite, mesaje descriptive | PARTIAL: public, still below both minimums | - | none; `git log --format=%ad --date=short \| sort \| uniq -c` | https://github.com/DenisaNicolaescu/proiect-web2/commits/main |
 | T-14 | README.md: ce face aplicația, rulare locală în 5 minute, variabile de mediu, o diagramă de arhitectură, ce e gata și ce nu | PARTIAL: no diagram, no list of what is done | `README.md:1` | none | - |
 | T-15 | SUBMISSION.md cu self-check-ul Definition of Done, în formatul din secțiunea 5 | PARTIAL: format in place, every item TODO | `SUBMISSION.md:1` | none | - |
@@ -89,7 +89,7 @@ the test, and the last green run on `main` as the live proof:
 | ID | Requirement | Status | Code | Test | Live proof |
 |---|---|---|---|---|---|
 | R-01 | The full catalogue rules are in the repo, with one row per requirement | OK | `docs/catalog-rules.md:1`, `docs/REQUIREMENTS.md:1` | none; checked by hand against the brief and catalogue section 2 | - |
-| R-02 | A first deploy is live and its URL is in the README | TODO | - | - | - |
+| R-02 | A first deploy is live and its URL is in the README | TODO: not deployed yet; the README says so, and the URL is added after the first deploy works | - | - | - |
 | R-03 | CI is green before the first feature | OK | `.github/workflows/ci.yml:1` | CI job `check` | [green run on main, 2026-12-17](https://github.com/DenisaNicolaescu/proiect-web2/actions/runs/50148654115) |
 | R-04 | SUBMISSION.md has a line of proof per Definition of Done item, updated in each pull request | PARTIAL: one line per item, no proof yet | `SUBMISSION.md:10` | - | - |
 | R-05 | Each interview notes the date, place, consent and at least 5 answers | TODO | - | - | - |
@@ -99,7 +99,7 @@ the test, and the last green run on `main` as the live proof:
 | R-09 | Each API route is documented in the same pull request | PARTIAL: `GET /health` is contract C-001, no API documentation | `docs/agents/CONTRACTS.md:18` | - | - |
 | R-10 | Rate limits are kept in Postgres, so they survive a restart and work with several instances | TODO | - | - | - |
 | R-11 | Before submission, the main flow is done on the live URL with the test accounts, over the real week | TODO | - | - | - |
-| R-12 | Every response has a CSP and the other security headers | TODO | - | - | - |
+| R-12 | Every response has a CSP and the other security headers | PARTIAL: helmet sets CSP, HSTS and the other headers, tested on the page, `/health` and a 404; not yet on `main` (no CI run there) and not live | `server/src/app.ts:21` | `server/test/security-headers.test.ts:51` `%s has a CSP that allows only this origin`, `:61` `%s has HSTS for at least a year` | - |
 | R-13 | A test checks that every registered route appears in the API documentation | TODO | - | - | - |
 | R-14 | Every protected route returns 401 without a session and 403 to the wrong role | TODO | - | - | - |
 | R-15 | Registration and password reset answer the same for known and unknown emails | TODO | - | - | - |

@@ -3,6 +3,10 @@
 Platform for a driving school: students, instructors, cars, sessions, exams and
 instalments. "Start Auto" is a provisional name. Requirements: [docs/brief.md](docs/brief.md).
 
+Not live yet. The deploy pipeline is in the repo; the first deploy is pending. The live
+URL is added here only after the first deploy works. Setup, secrets and rollback:
+[docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## Run it locally
 
 You need Node.js 26 and Docker with Compose.
@@ -42,9 +46,10 @@ npm run typecheck
 npm run build
 ```
 
-CI runs the same checks on every push and pull request, plus `npm audit`, the ledger
-lint, the deliverables check (`bash scripts/check-deliverables.sh`) and a 500 kB limit
-on the main client bundle, before gzip:
+CI runs the same checks on every push to a branch (not on tags) and every pull
+request, plus `npm audit`, the ledger lint, the deliverables check
+(`bash scripts/check-deliverables.sh`) and a 500 kB limit on the main client
+bundle, before gzip:
 [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ## Stop

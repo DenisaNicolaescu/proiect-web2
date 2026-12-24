@@ -1,0 +1,80 @@
+name: Deploy
+
+# Runs after CI finishes on main, and deploys only when CI passed on a push:
+# a red CI never reaches the server. Steps and secrets: docs/DEPLOY.md.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+# One deploy at a time; a newer one waits instead of cancelling one half done.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/denisanicolaescu/proiect-web2
+  SHA: ${{ github.event.workflow_run.head_sha }}
+  URL: https://startauto.duckdns.org
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    # The four DEPLOY_* secrets live in this environment, which only main may use
+    # (docs/DEPLOY.md, step 6): a workflow on another branch cannot read them.
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Build and push the image to GHCR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$SHA" \
+            -t "$IMAGE:$SHA" -t "$IMAGE:latest" .
+          docker push "$IMAGE:$SHA"
+          docker push "$IMAGE:latest"
+
+      - name: SSH key and the server's pinned host key
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Copy the compose file and the caddy folder, then pull and start
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+        run: |
+          ssh_opts=(-i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o BatchMode=yes)
+          scp "${ssh_opts[@]}" -r docker-compose.prod.yml caddy "$TARGET:startauto/"
+          ssh "${ssh_opts[@]}" "$TARGET" "set -e
+            cd startauto
+            export APP_IMAGE_TAG=$SHA
+            docker compose -f docker-compose.prod.yml pull
+            docker compose -f docker-compose.prod.yml up -d --wait --remove-orphans
+            docker compose -f docker-compose.prod.yml exec -T caddy caddy reload --config /etc/caddy/Caddyfile
+            docker image prune -f"
+
+      # Up to about 3 minutes: on the first deploy Caddy still has to get the certificate.
+      - name: The live URL answers /health with 200
+        run: curl -fsS --max-time 10 --retry 60 --retry-delay 3 --retry-max-time 180 --retry-all-errors "$URL/health"
+
+      # /health does not prove the client is served: a missing client/dist still gives 200 there.
+      - name: The live URL answers / with 200
+        run: curl -fsS -o /dev/null --max-time 10 --retry 5 --retry-delay 3 --retry-all-errors "$URL/"
