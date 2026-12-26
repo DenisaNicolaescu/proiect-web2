@@ -38,13 +38,13 @@ Sources: T-01 to T-04 from [brief.md](brief.md), "Cerințe tehnice specifice"; T
 | T-08 | Docker Compose local: baza de date și orice alt serviciu pornesc cu `docker compose up` | PARTIAL: Postgres and Mailpit; object storage waits for Q-009 | `docker-compose.yml:3` | none | - |
 | T-09 | Autentificare și autorizare: minim 2 roluri, parole hash-uite, sesiuni, rute protejate și verificate pe server | TODO | - | - | - |
 | T-10 | Validare pe server pentru orice input, mesaje de eroare utile, protecție la SQL injection și XSS | TODO | - | - | - |
-| T-11 | Minim 10 teste relevante, dintre care minim 4 pe twist; CI pe GitHub Actions rulează testele și `ledger-lint.py` la fiecare push | PARTIAL: 11 test cases in CI, none on the twist | `.github/workflows/ci.yml:49` | `server/test/` (3 files) | - |
-| T-12 | Deploy live pe un URL public cu HTTPS | PARTIAL: the pipeline is in the repo, not deployed yet (the VM and the secrets are set up by the owner) | `Dockerfile:1`, `docker-compose.prod.yml:1`, `caddy/Caddyfile:2`, `.github/workflows/deploy.yml:1` | `serves index.html at / when a client folder is given`; deploy step `The live URL answers /health with 200` | - |
+| T-11 | Minim 10 teste relevante, dintre care minim 4 pe twist; CI pe GitHub Actions rulează testele și `ledger-lint.py` la fiecare push | PARTIAL: 25 test cases in CI, none on the twist | `.github/workflows/ci.yml:51` | `server/test/` (6 files) | [CI run on main, 2026-12-24: 25 passed](https://github.com/DenisaNicolaescu/proiect-web2/actions/runs/51472774744) |
+| T-12 | Deploy live pe un URL public cu HTTPS | OK | `Dockerfile:1`, `docker-compose.prod.yml:1`, `caddy/Caddyfile:2`, `.github/workflows/deploy.yml:1` | `serves index.html at / when a client folder is given`; deploy steps `The live URL answers /health with 200` and `The live URL answers / with 200` | [Deploy #1, green on attempt 2, 2026-12-24, `d114f39`](https://github.com/DenisaNicolaescu/proiect-web2/actions/runs/51472884336); `curl` on 2026-12-26: https://startauto.duckdns.org/health → 200 `{"status":"ok","db":"ok"}`, https://startauto.duckdns.org/ → 200 |
 | T-13 | Repo public pe GitHub, minim 25 de commit-uri pe minim 8 zile diferite, mesaje descriptive | PARTIAL: public, still below both minimums | - | none; `git log --format=%ad --date=short \| sort \| uniq -c` | https://github.com/DenisaNicolaescu/proiect-web2/commits/main |
 | T-14 | README.md: ce face aplicația, rulare locală în 5 minute, variabile de mediu, o diagramă de arhitectură, ce e gata și ce nu | PARTIAL: no diagram, no list of what is done | `README.md:1` | none | - |
 | T-15 | SUBMISSION.md cu self-check-ul Definition of Done, în formatul din secțiunea 5 | PARTIAL: format in place, every item TODO | `SUBMISSION.md:1` | none | - |
 | T-16 | docs/agents/DECISIONS.md: minim 8 decizii D- aprobate | PARTIAL: 10 approved, no test | `docs/agents/DECISIONS.md:10` | none; CI step `ledger-lint.py` checks the format | - |
-| T-17 | AI_LOG.md: minim 10 intrări | TODO | - | - | - |
+| T-17 | AI_LOG.md: minim 10 intrări | OK | `AI_LOG.md:7` (11 entries, 2026-12-16 to 2026-12-23) | none; `grep -c "^## Sesiunea" AI_LOG.md` → 11 | - |
 | T-18 | Responsive și accesibil la nivel de bază: navigare din tastatură, label-uri pe inputuri, contrast decent | TODO | - | - | - |
 | T-19 | Secrete în .env, niciodată în repo | PARTIAL: `.env` is git-ignored, CI fails if it is tracked, and a missing variable stops the server; nothing scans for keys | `.gitignore:3`, `scripts/check-deliverables.sh:33`, `server/src/config.ts:12` | `refuses a missing or empty %s and names it` | - |
 
@@ -89,7 +89,7 @@ the test, and the last green run on `main` as the live proof:
 | ID | Requirement | Status | Code | Test | Live proof |
 |---|---|---|---|---|---|
 | R-01 | The full catalogue rules are in the repo, with one row per requirement | OK | `docs/catalog-rules.md:1`, `docs/REQUIREMENTS.md:1` | none; checked by hand against the brief and catalogue section 2 | - |
-| R-02 | A first deploy is live and its URL is in the README | TODO: not deployed yet; the README says so, and the URL is added after the first deploy works | - | - | - |
+| R-02 | A first deploy is live and its URL is in the README | OK | `README.md:6`, `.github/workflows/deploy.yml:1` | deploy steps `The live URL answers /health with 200` and `The live URL answers / with 200` | [Deploy #1, green on attempt 2, 2026-12-24, `d114f39`](https://github.com/DenisaNicolaescu/proiect-web2/actions/runs/51472884336); `curl` on 2026-12-26: https://startauto.duckdns.org/health → 200 `{"status":"ok","db":"ok"}`, https://startauto.duckdns.org/ → 200 |
 | R-03 | CI is green before the first feature | OK | `.github/workflows/ci.yml:1` | CI job `check` | [green run on main, 2026-12-17](https://github.com/DenisaNicolaescu/proiect-web2/actions/runs/50148654115) |
 | R-04 | SUBMISSION.md has a line of proof per Definition of Done item, updated in each pull request | PARTIAL: one line per item, no proof yet | `SUBMISSION.md:10` | - | - |
 | R-05 | Each interview notes the date, place, consent and at least 5 answers | TODO | - | - | - |
@@ -99,18 +99,18 @@ the test, and the last green run on `main` as the live proof:
 | R-09 | Each API route is documented in the same pull request | PARTIAL: `GET /health` is contract C-001, no API documentation | `docs/agents/CONTRACTS.md:18` | - | - |
 | R-10 | Rate limits are kept in Postgres, so they survive a restart and work with several instances | TODO | - | - | - |
 | R-11 | Before submission, the main flow is done on the live URL with the test accounts, over the real week | TODO | - | - | - |
-| R-12 | Every response has a CSP and the other security headers | PARTIAL: helmet sets CSP, HSTS and the other headers, tested on the page, `/health` and a 404; not yet on `main` (no CI run there) and not live | `server/src/app.ts:21` | `server/test/security-headers.test.ts:51` `%s has a CSP that allows only this origin`, `:61` `%s has HSTS for at least a year` | - |
+| R-12 | Every response has a CSP and the other security headers | OK | `server/src/app.ts:21` | `server/test/security-headers.test.ts:51` `%s has a CSP that allows only this origin`, `:61` `%s has HSTS for at least a year` | `curl` on 2026-12-26: https://startauto.duckdns.org/ and https://startauto.duckdns.org/health (200) and an unknown path (404) all send `content-security-policy: default-src 'self';…`, `strict-transport-security: max-age=31536000; includeSubDomains`, `x-content-type-options: nosniff`, `x-frame-options: SAMEORIGIN` and `referrer-policy: no-referrer` |
 | R-13 | A test checks that every registered route appears in the API documentation | TODO | - | - | - |
 | R-14 | Every protected route returns 401 without a session and 403 to the wrong role | TODO | - | - | - |
 | R-15 | Registration and password reset answer the same for known and unknown emails | TODO | - | - | - |
 | R-16 | Every limit (hours per day, break, minimum hours, waiting interval) is tested on both sides of the boundary | TODO | - | - | - |
 | R-17 | Every "undo" restores the exact earlier state | TODO | - | - | - |
 | R-18 | Two simultaneous runs of the reminder job send one notification | TODO | - | - | - |
-| R-19 | Required files exist, are not empty and have the exact name, capitals included | OK | `scripts/check-deliverables.sh:25`, `.github/workflows/ci.yml:33` | CI step `check-deliverables.sh` | CI runs on main |
-| R-20 | No Markdown file links to a path on a local computer | OK | `scripts/check-deliverables.sh:39`, `.github/workflows/ci.yml:33` | CI step `check-deliverables.sh` | CI runs on main |
-| R-21 | No high or critical vulnerability in production packages, migrations included | OK | `.github/workflows/ci.yml:50`, `server/package.json:16` | CI step `npm audit --omit=dev --audit-level=high` | CI runs on main |
-| R-22 | The main client bundle stays under 500 kB before gzip | OK | `.github/workflows/ci.yml:42` | CI step `Main client bundle is at most 500 kB before gzip` | CI runs on main |
-| R-23 | No ledger file passes the length limit of `ledger-lint.py` | PARTIAL: the lint runs in CI, but only warns about length | `.github/workflows/ci.yml:51` | CI step `ledger-lint.py` | CI runs on main |
+| R-19 | Required files exist, are not empty and have the exact name, capitals included | OK | `scripts/check-deliverables.sh:25`, `.github/workflows/ci.yml:35` | CI step `check-deliverables.sh` | CI runs on main |
+| R-20 | No Markdown file links to a path on a local computer | OK | `scripts/check-deliverables.sh:39`, `.github/workflows/ci.yml:35` | CI step `check-deliverables.sh` | CI runs on main |
+| R-21 | No high or critical vulnerability in production packages, migrations included | OK | `.github/workflows/ci.yml:52`, `server/package.json:18` | CI step `npm audit --omit=dev --audit-level=high` | CI runs on main |
+| R-22 | The main client bundle stays under 500 kB before gzip | OK | `.github/workflows/ci.yml:44` | CI step `Main client bundle is at most 500 kB before gzip` | CI runs on main |
+| R-23 | No ledger file passes the length limit of `ledger-lint.py` | PARTIAL: the lint runs in CI, but only warns about length | `.github/workflows/ci.yml:53` | CI step `ledger-lint.py` | CI runs on main |
 | R-24 | Distances on the map (PostGIS, duplicates under 50 m) | N/A: the brief has no maps or distances | - | - | - |
 | R-25 | Processed photos have no EXIF | N/A: the brief has no public photos; access to documents is T-03 | - | - | - |
 | R-26 | Dates around public holidays and Easter | N/A: no rule in the brief depends on holidays; if the interview brings one, it becomes a twist row | - | - | - |
