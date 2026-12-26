@@ -44,7 +44,7 @@ Sources: T-01 to T-04 from [brief.md](brief.md), "Cerințe tehnice specifice"; T
 | T-14 | README.md: ce face aplicația, rulare locală în 5 minute, variabile de mediu, o diagramă de arhitectură, ce e gata și ce nu | PARTIAL: no diagram, no list of what is done | `README.md:1` | none | - |
 | T-15 | SUBMISSION.md cu self-check-ul Definition of Done, în formatul din secțiunea 5 | PARTIAL: format in place, every item TODO | `SUBMISSION.md:1` | none | - |
 | T-16 | docs/agents/DECISIONS.md: minim 8 decizii D- aprobate | PARTIAL: 10 approved, no test | `docs/agents/DECISIONS.md:10` | none; CI step `ledger-lint.py` checks the format | - |
-| T-17 | AI_LOG.md: minim 10 intrări | TODO | - | - | - |
+| T-17 | AI_LOG.md: minim 10 intrări | OK | `AI_LOG.md:7` (11 entries, 2026-12-16 to 2026-12-23) | none; `grep -c "^## Sesiunea" AI_LOG.md` → 11 | - |
 | T-18 | Responsive și accesibil la nivel de bază: navigare din tastatură, label-uri pe inputuri, contrast decent | TODO | - | - | - |
 | T-19 | Secrete în .env, niciodată în repo | PARTIAL: `.env` is git-ignored, CI fails if it is tracked, and a missing variable stops the server; nothing scans for keys | `.gitignore:3`, `scripts/check-deliverables.sh:33`, `server/src/config.ts:12` | `refuses a missing or empty %s and names it` | - |
 
@@ -108,7 +108,7 @@ the test, and the last green run on `main` as the live proof:
 | R-18 | Two simultaneous runs of the reminder job send one notification | TODO | - | - | - |
 | R-19 | Required files exist, are not empty and have the exact name, capitals included | OK | `scripts/check-deliverables.sh:25`, `.github/workflows/ci.yml:35` | CI step `check-deliverables.sh` | CI runs on main |
 | R-20 | No Markdown file links to a path on a local computer | OK | `scripts/check-deliverables.sh:39`, `.github/workflows/ci.yml:35` | CI step `check-deliverables.sh` | CI runs on main |
-| R-21 | No high or critical vulnerability in production packages, migrations included | OK | `.github/workflows/ci.yml:52`, `server/package.json:16` | CI step `npm audit --omit=dev --audit-level=high` | CI runs on main |
+| R-21 | No high or critical vulnerability in production packages, migrations included | OK | `.github/workflows/ci.yml:52`, `server/package.json:18` | CI step `npm audit --omit=dev --audit-level=high` | CI runs on main |
 | R-22 | The main client bundle stays under 500 kB before gzip | OK | `.github/workflows/ci.yml:44` | CI step `Main client bundle is at most 500 kB before gzip` | CI runs on main |
 | R-23 | No ledger file passes the length limit of `ledger-lint.py` | PARTIAL: the lint runs in CI, but only warns about length | `.github/workflows/ci.yml:53` | CI step `ledger-lint.py` | CI runs on main |
 | R-24 | Distances on the map (PostGIS, duplicates under 50 m) | N/A: the brief has no maps or distances | - | - | - |
