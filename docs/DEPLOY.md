@@ -165,16 +165,34 @@ ssh-keyscan -t ed25519 startauto.duckdns.org | ssh-keygen -lf -   # must show th
 Store the line only if the two fingerprints match.
 
 ### 7. The first deploy and the GHCR package
-1. Merge to `main`. CI runs, then **Deploy**. The image is pushed, but the first pull on
-   the VM fails: a new GHCR package is private.
-2. On GitHub: your profile → Packages → **proiect-web2** → Package settings → Change
-   visibility → **Public**. The image holds no secret (`.dockerignore` excludes `.env*`).
-3. Actions → Deploy → the failed run → **Re-run all jobs**.
-4. Check: `curl -sS https://startauto.duckdns.org/health` returns
-   `{"status":"ok","db":"ok"}`, and the page opens in a browser with a valid certificate.
-   The workflow's last two steps check `/health` and `/` (200) after every deploy.
-5. Only then add the live URL to `README.md`, and move T-12 and R-02 in
-   `docs/REQUIREMENTS.md` to OK with the live proof.
+What happened on 2026-12-24
+([Deploy #1](https://github.com/DenisaNicolaescu/proiect-web2/actions/runs/51472884336),
+commit `d114f39`):
+
+1. After the merge to `main`, CI passed and **Deploy** started. Attempt 1 failed in the step
+   *Build and push the image to GHCR*, not at the pull on the VM: the login and the layers
+   went through, then the tag was refused on the brand-new package with
+   `error from registry: denied`. The steps that reach the VM were skipped.
+2. The package was linked to the repo with the **Admin** role and made **public**. The image
+   holds no secret (`.dockerignore` excludes `.env*`), and the VM pulls it without a login.
+3. Actions → Deploy → the failed run → **Re-run all jobs**: attempt 2 passed, including the
+   last two steps, which check `/health` and `/` (200) after every deploy.
+
+If a push to GHCR is denied again, check the package: your GitHub profile → Packages →
+**proiect-web2** → **Package settings**:
+- **Manage Actions access**: the repository `proiect-web2` is listed with the role **Admin**.
+  If it is missing, use **Add Repository**.
+- **Danger Zone** → Change package visibility: **Public**.
+
+To check the live site: `curl -sS https://startauto.duckdns.org/health` returns
+`{"status":"ok","db":"ok"}`, and the page opens in a browser with a valid certificate.
+
+## Cost and region
+
+- **Real cost:** about 12-15 $ a month, paid from the Azure for Students credit: the
+  **B2ats_v2** VM, its **Standard SSD** disk and the **static public IP**.
+- **Budget alert:** 20 $ (section 1, item 4).
+- **Region:** **Austria East**, because the subscription only allows some regions.
 
 ## Every day
 
