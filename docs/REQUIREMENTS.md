@@ -106,11 +106,11 @@ the test, and the last green run on `main` as the live proof:
 | R-16 | Every limit (hours per day, break, minimum hours, waiting interval) is tested on both sides of the boundary | TODO | - | - | - |
 | R-17 | Every "undo" restores the exact earlier state | TODO | - | - | - |
 | R-18 | Two simultaneous runs of the reminder job send one notification | TODO | - | - | - |
-| R-19 | Required files exist, are not empty and have the exact name, capitals included | OK | `scripts/check-deliverables.sh:25`, `.github/workflows/ci.yml:33` | CI step `check-deliverables.sh` | CI runs on main |
-| R-20 | No Markdown file links to a path on a local computer | OK | `scripts/check-deliverables.sh:39`, `.github/workflows/ci.yml:33` | CI step `check-deliverables.sh` | CI runs on main |
-| R-21 | No high or critical vulnerability in production packages, migrations included | OK | `.github/workflows/ci.yml:50`, `server/package.json:16` | CI step `npm audit --omit=dev --audit-level=high` | CI runs on main |
-| R-22 | The main client bundle stays under 500 kB before gzip | OK | `.github/workflows/ci.yml:42` | CI step `Main client bundle is at most 500 kB before gzip` | CI runs on main |
-| R-23 | No ledger file passes the length limit of `ledger-lint.py` | PARTIAL: the lint runs in CI, but only warns about length | `.github/workflows/ci.yml:51` | CI step `ledger-lint.py` | CI runs on main |
+| R-19 | Required files exist, are not empty and have the exact name, capitals included | OK | `scripts/check-deliverables.sh:25`, `.github/workflows/ci.yml:35` | CI step `check-deliverables.sh` | CI runs on main |
+| R-20 | No Markdown file links to a path on a local computer | OK | `scripts/check-deliverables.sh:39`, `.github/workflows/ci.yml:35` | CI step `check-deliverables.sh` | CI runs on main |
+| R-21 | No high or critical vulnerability in production packages, migrations included | OK | `.github/workflows/ci.yml:52`, `server/package.json:16` | CI step `npm audit --omit=dev --audit-level=high` | CI runs on main |
+| R-22 | The main client bundle stays under 500 kB before gzip | OK | `.github/workflows/ci.yml:44` | CI step `Main client bundle is at most 500 kB before gzip` | CI runs on main |
+| R-23 | No ledger file passes the length limit of `ledger-lint.py` | PARTIAL: the lint runs in CI, but only warns about length | `.github/workflows/ci.yml:53` | CI step `ledger-lint.py` | CI runs on main |
 | R-24 | Distances on the map (PostGIS, duplicates under 50 m) | N/A: the brief has no maps or distances | - | - | - |
 | R-25 | Processed photos have no EXIF | N/A: the brief has no public photos; access to documents is T-03 | - | - | - |
 | R-26 | Dates around public holidays and Easter | N/A: no rule in the brief depends on holidays; if the interview brings one, it becomes a twist row | - | - | - |
