@@ -65,6 +65,8 @@ Totalul de 30 de ore se potrivește cu minimul spus la răspunsul 4. Școala cer
 
 **Săptămâna folosită ca seed** e 28.09–04.10.2026, cea mai plină din parcurs (6 ședințe, 12 ore), care include și ședința de seară de marți 29.09, 21–23.
 
+În seed, ședințele lui C1 sunt atribuite instructorului I1 și mașinii „Mașina 1”. Sunt coduri, nu persoane sau mașini reale, iar alegerea e a mea (D-038): școala nu a spus ce instructor și ce mașină au fost.
+
 ---
 
 ## 3. O zi de instructor · I1, 17 și 18 decembrie 2026
