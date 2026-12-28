@@ -158,7 +158,7 @@
 - **Rule:** The hour, exam, cancellation and instalment values are stored in the database and the admin can edit them. Each has a source: "school" (with the answer number) or "starting value, not confirmed by the school". Building may go on with the starting values written in Q-017 to Q-033 while those questions stay unanswered. Where a question gives no starting value, none is invented.
 - **Why:** The brief asks for rules as data that the admin edits (T-04); the school left some points unspecified, and they must not pass as its rules.
 - **Rejected:** Not stated.
-- **Evidence:** `docs/brief.md`; `INTERVIEW.md`, "Ce rămâne neclar" (answers 14-17); starting values extended from Q-017 to Q-020 to the later questions by the user at approval. User decision, 2026-12-28 (PROPOSAL approved).
+- **Evidence:** `docs/brief.md`; `INTERVIEW.md`, "Ce rămâne neclar" (answers 14-17); User decision, 2026-12-28 (PROPOSAL approved; the extension from Q-020 to Q-033 approved separately, the same day).
 - **Source:** user · confidence high
 
 ## D-015 · Documents of the student file

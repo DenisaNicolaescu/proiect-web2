@@ -264,7 +264,7 @@
 - **Blocks:** the observations (M-03) and their authorization test
 - **Who answers:** The school, through the user; the user decides the scope
 - **Context:** The school's idea was that students' messages are seen only by instructors and instructors' messages by everyone (`INTERVIEW.md`, answer 13). That was about a chat, not about the observations on one student's session that the brief asks for. Whether the student reads the observations on their own sessions was not discussed.
-- **Proposed answer:** Starting value, which the admin can change: only the instructor of the session and the admin read them; the student does not. Not confirmed by the school.
+- **Proposed answer:** Starting value, which the admin can change: a student reads the observations on their own sessions, never those of other students; the instructor of the session and the admin read them all. Chosen by the user (2026-12-28), starting from the idea in answer 13. Not confirmed by the school.
 
 ## Q-034 · Do students log in with an email, a phone number or a code?
 - **Status:** open
