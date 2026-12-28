@@ -7,6 +7,10 @@ instalments. "Start Auto" is a provisional name. Requirements: [docs/brief.md](d
 that passes CI is deployed automatically. Setup, secrets and rollback:
 [docs/DEPLOY.md](docs/DEPLOY.md).
 
+## Scope
+
+Category B only, approved by the course teacher on 2026-12-17.
+
 ## Run it locally
 
 You need Node.js 26 and Docker with Compose.

@@ -10,7 +10,7 @@
 
 ## Index
 - Q-001 · Where is the full brief (`docs/brief.md`)? · _answered_
-- Q-002 · What are the legal rules on hours (per student, instructor, day, car; theory vs practice)?
+- Q-002 · What are the legal rules on hours (per student, instructor, day, car; theory vs practice)? · _investigating_
 - Q-003 · What are the branches, version source, deploy target and release process? · _answered_
 - Q-004 · How are screens screenshotted (Playwright command, login state, seed data)?
 - Q-005 · Which runner does CI use: Graffino self-hosted (`[self-hosted, graffino]`) or GitHub-hosted (`ubuntu-latest`)? · _answered_
@@ -29,6 +29,21 @@
 - Q-018 · Are the 6 hours after a failed practical exam added to the 30 mandatory hours? · _investigating_
 - Q-019 · What happens to a session lost through a late cancellation? · _investigating_
 - Q-020 · Does a "session" in the instalment rule mean 2 hours? · _investigating_
+- Q-021 · Can a student start driving sessions before finishing the 24 hours of theory?
+- Q-022 · What happens when a student misses a theory class?
+- Q-023 · What counts towards the instructor's 8 hours a day?
+- Q-024 · On which days, until what hour and how many days ahead can a student book?
+- Q-025 · Does each instructor always use the same car?
+- Q-026 · Which documents make the student file complete for the exam?
+- Q-027 · Which skills does the instructor tick, and does the school require them for the exam?
+- Q-028 · What are the rules after a failed theory exam?
+- Q-029 · How are the 15 days after a failed practical exam counted?
+- Q-030 · What are the prices: the total, each instalment and the 6 hours after a failed exam?
+- Q-031 · Can a session be booked before the instalment that covers it is paid?
+- Q-032 · Are there exceptions to the 24-hour cancellation rule, and what happens when a student or instructor is late?
+- Q-033 · Who can read the instructor's observations on a session?
+- Q-034 · Do students log in with an email, a phone number or a code?
+- Q-035 · Which instructor and car go on the seeded sessions, and how are the other instructors and cars named?
 
 ---
 
@@ -39,10 +54,10 @@
 - **Answer:** The brief is in `docs/brief.md`.
 
 ## Q-002 · What are the legal rules on hours (per student, instructor, day, car; theory vs practice)?
-- **Status:** open
+- **Status:** investigating
 - **Blocks:** the scheduling rules and their constraints
 - **Who answers:** The user (brief) / school
-- **Proposed answer:** Rules come from the brief.
+- **Proposed answer:** The school's values, category B (`INTERVIEW.md`): theory 24 hours (answer 2); practice 30 hours (answer 4), of which 2 at night (answer 14); student at most 2 hours of practice a day (answer 5); instructor at most 8 hours a day, with a 10-minute break after 50 minutes or 20 minutes after 50+50 (answer 10); no rule on hours outside the locality ("nu e specificat", answer 14). These are what the school said; they were not checked against the law. Still unclear: Q-017, Q-023.
 
 ## Q-003 · What are the branches, version source, deploy target and release process?
 - **Status:** answered 2026-12-18
@@ -159,3 +174,107 @@
 - **Who answers:** The school, through the user
 - **Context:** Each of the 3 instalments covers 5 sessions; the school did not specify the length of a session (`INTERVIEW.md`, answer 17). 3 × 5 = 15 sessions, and 15 × 2 hours = the 30 mandatory hours (answer 4); student C1 did 15 sessions of 2 hours (`WEEK.md`, section 2).
 - **Proposed answer:** Starting value 2 hours per session, which the admin can change.
+
+## Q-021 · Can a student start driving sessions before finishing the 24 hours of theory?
+- **Status:** open
+- **Blocks:** the student states (M-01) and the booking rule (M-03)
+- **Who answers:** The school, through the user
+- **Context:** The school described two stages, theory and practice, but did not say that the first must be finished before the second starts (`INTERVIEW.md`, answers 2 and 3). Student C1 finished theory on 02.09 and had the first driving session on 18.09 (`WEEK.md`, sections 1 and 2); that is one record, not a rule. The brief lists the states in the order theory, then driving.
+- **Proposed answer:** Starting value, which the admin can change: driving sessions open only after the 24 hours of theory. Inferred from the order of the states in the brief and from the record of C1. Not confirmed by the school.
+
+## Q-022 · What happens when a student misses a theory class?
+- **Status:** open
+- **Blocks:** counting the 24 theory hours for exam eligibility (M-04)
+- **Who answers:** The school, through the user
+- **Context:** Theory follows the schedule of the student's group (`INTERVIEW.md`, answers 3 and 11) and all theory hours are needed before the exam (answer 8). The school did not say how a missed class is made up, or who records attendance.
+- **Proposed answer:** Starting value, which the admin can change: missed hours do not count as done, so the student stays below 24 until they are made up. Not confirmed by the school.
+
+## Q-023 · What counts towards the instructor's 8 hours a day?
+- **Status:** open
+- **Blocks:** the daily limit of the instructor (W-01)
+- **Who answers:** The school, through the user
+- **Context:** The school said an instructor can work 8 hours a day (`INTERVIEW.md`, answer 10). It did not say whether the breaks count, or the time spent at an exam: on 17 and 18.12 the instructor has an exam at 9 and then three 2-hour sessions (answer 12).
+- **Proposed answer:** Starting value, which the admin can change: the 8 hours are counted in booked 2-hour blocks, breaks included (4 sessions a day); time at an exam does not count, because the brief limits driving hours. Not confirmed by the school.
+
+## Q-024 · On which days, until what hour and how many days ahead can a student book?
+- **Status:** open
+- **Blocks:** the free slots a student sees (M-03, T-01)
+- **Who answers:** The school, through the user
+- **Context:** Known: on days without an exam, sessions can start from 8:00 (`INTERVIEW.md`, answer 12), and a practice schedule holds for at most 2-3 days (answer 11). Not stated: the latest hour, Sundays, and whether the 2-3 days are a limit on booking. The sessions of student C1 are Monday to Saturday, between 08:00 and 23:00 (`WEEK.md`, section 2); that is one record, not a rule.
+- **Proposed answer:** Starting values, which the admin can change: Monday to Saturday, sessions between 08:00 and 23:00, booking at most 3 days ahead. Inferred from the record of C1 and from answers 11 and 12. Not confirmed by the school.
+
+## Q-025 · Does each instructor always use the same car?
+- **Status:** open
+- **Blocks:** how a free slot gets its car (M-03, T-01)
+- **Who answers:** The school, through the user
+- **Context:** The school has 3 instructors and 3 cars (`INTERVIEW.md`, answer 18) and uses the available, authorised car (answer 6). It did not say whether an instructor has a fixed car, or can take another one when theirs is in maintenance.
+- **Proposed answer:** Starting value, which the admin can change: no fixed pairs; an instructor can use any free car. It follows the brief, where a slot is any instructor and car free at the same time. Not confirmed by the school.
+
+## Q-026 · Which documents make the student file complete for the exam?
+- **Status:** open
+- **Blocks:** the "complete file" condition of exam eligibility (W-08)
+- **Who answers:** The school, through the user
+- **Context:** The school gave two lists: to start the course, medical certificate, psychological certificate, criminal record and identity card (`INTERVIEW.md`, answer 1); for DRPCIV, school record, copy of the identity card, request to the commander, criminal record and licence fee (answer 7). It did not say whether the two certificates are checked again for the exam, or whether one criminal record serves both.
+- **Proposed answer:** Starting value, a list the admin can change: every document from both lists, with the criminal record and the identity card uploaded once for both. Not confirmed by the school.
+
+## Q-027 · Which skills does the instructor tick, and does the school require them for the exam?
+- **Status:** open
+- **Blocks:** the skills list (M-04) and its condition in exam eligibility (W-08)
+- **Who answers:** The school, through the user
+- **Context:** The brief asks for skills ticked by the instructor and makes them a condition for the exam. The school named only the theory and practice hours (`INTERVIEW.md`, answer 8) and was not asked for a skills list.
+- **Proposed answer:** Starting value, a list the admin can change: only the two examples in the brief, lateral parking and roundabout, both required for the exam as the brief asks. The rest of the list comes from the school. Not confirmed by the school.
+
+## Q-028 · What are the rules after a failed theory exam?
+- **Status:** open
+- **Blocks:** exam results and rescheduling (M-05)
+- **Who answers:** The school, through the user
+- **Context:** The 15 days and 6 hours were given for the practical exam only (`INTERVIEW.md`, answer 15). The school was not asked about the theory exam.
+- **Proposed answer:** Starting value, which the admin can change: 0 days of waiting and 0 extra hours, because the school gave no rule for this exam. Not confirmed by the school.
+
+## Q-029 · How are the 15 days after a failed practical exam counted?
+- **Status:** open
+- **Blocks:** the waiting interval (W-10) and its boundary test (R-16)
+- **Who answers:** The school, through the user
+- **Context:** The school said a student can be scheduled "după 15 zile" (`INTERVIEW.md`, answer 15). It did not say whether the 15th day itself is allowed, whether the interval limits the new exam date or the moment of scheduling, or whether the same rule repeats after a second failure. Whether the 6 hours are added to the 30 is Q-018.
+- **Proposed answer:** Starting value, which the admin can change: the new exam date is at least 15 days after the date of the failed exam, the 15th day included; the rule applies again after each failure. Not confirmed by the school.
+
+## Q-030 · What are the prices: the total, each instalment and the 6 hours after a failed exam?
+- **Status:** open
+- **Blocks:** the payment plan (M-06) and booking the extra hours (W-11)
+- **Who answers:** The school, through the user
+- **Context:** There are 3 instalments, for 5 sessions each (`INTERVIEW.md`, answer 17). The amounts were not given, nor whether the 6 hours after a failed exam (answer 15) are paid separately. How payments are processed is Q-007.
+- **Proposed answer:** No starting value for the amounts: the admin enters them, and none is invented. Starting value for the 6 hours, which the admin can change: paid separately, because the 3 instalments cover only the 15 sessions. Not confirmed by the school.
+
+## Q-031 · Can a session be booked before the instalment that covers it is paid?
+- **Status:** open
+- **Blocks:** the booking rule on unpaid instalments (M-06)
+- **Who answers:** The school, through the user
+- **Context:** The school places the instalments at the 1st, 5th and 10th session (`INTERVIEW.md`, answer 17). It did not say whether paying at the session is enough, so that the session is booked unpaid, or whether the payment comes before the booking. The brief blocks a booking when the due instalment is unpaid. The length of a session is Q-020.
+- **Proposed answer:** Starting value, which the admin can change: the payment comes before the booking, so sessions 1-5 need the first instalment, 6-10 the second and 11-15 the third. Not confirmed by the school.
+
+## Q-032 · Are there exceptions to the 24-hour cancellation rule, and what happens when a student or instructor is late?
+- **Status:** open
+- **Blocks:** the cancellation policy (M-03)
+- **Who answers:** The school, through the user
+- **Context:** The rule was given without exceptions (`INTERVIEW.md`, answer 16), but the school also said that students fall ill suddenly or are held up by trains and traffic, and that instructors can be late (answer 13). It did not say how these cases are treated. The effect of a lost session is Q-019.
+- **Proposed answer:** Starting value, which the admin can change: no exceptions, and being late has no automatic effect. Not confirmed by the school.
+
+## Q-033 · Who can read the instructor's observations on a session?
+- **Status:** open
+- **Blocks:** the observations (M-03) and their authorization test
+- **Who answers:** The school, through the user; the user decides the scope
+- **Context:** The school's idea was that students' messages are seen only by instructors and instructors' messages by everyone (`INTERVIEW.md`, answer 13). That was about a chat, not about the observations on one student's session that the brief asks for. Whether the student reads the observations on their own sessions was not discussed.
+- **Proposed answer:** Starting value, which the admin can change: a student reads the observations on their own sessions, never those of other students; the instructor of the session and the admin read them all. Chosen by the user (2026-12-28), starting from the idea in answer 13. Not confirmed by the school.
+
+## Q-034 · Do students log in with an email, a phone number or a code?
+- **Status:** open
+- **Blocks:** the login plan and the student accounts
+- **Who answers:** The user, in the login plan
+- **Context:** The school suggested login "cu nr de telefon sau cod" (`INTERVIEW.md`, answer 13). D-005 fixes sessions and passwords, not the identifier. The notification channel is Q-008.
+
+## Q-035 · Which instructor and car go on the seeded sessions, and how are the other instructors and cars named?
+- **Status:** open
+- **Blocks:** the seed of the real week (T-07, DOD-01)
+- **Who answers:** The school, through the user
+- **Context:** The record of student C1 shows no instructor or car, and the two-day schedule of I1 shows no car (`WEEK.md`, sections 2 and 3). Only the counts are known: 3 instructors, 3 cars (`INTERVIEW.md`, answer 18). Anything filled in would be invented and must not be shown as real data.
+- **Proposed answer:** No starting value: this is seed data, not a rule the admin sets.

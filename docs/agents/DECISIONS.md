@@ -18,6 +18,18 @@
 - D-010 · CI on GitHub Actions as a merge gate
 - D-011 · Hosting: Azure for Students VM with Docker Compose + Caddy, deploy from GitHub Actions
 - D-012 · Student documents in Azure Blob Storage, Azurite locally
+- D-013 · Category B only
+- D-014 · Rule values are data; unconfirmed ones are marked
+- D-015 · Documents of the student file
+- D-016 · Theory by group, practice by booking
+- D-017 · Session block and daily limits
+- D-018 · Instructor availability by date
+- D-019 · Cars and maintenance
+- D-020 · Ready for the exam
+- D-021 · After a failed practical exam
+- D-022 · Cancellation by the student
+- D-023 · Payment in full or in 3 instalments
+- D-024 · No chat for now
 
 ---
 
@@ -129,4 +141,112 @@
 - **Why:** The brief asks for documents in object storage. Blob Storage lives apart from the VM (replicated), while a Docker volume dies with the VM and does not meet the brief word for word. MinIO can no longer be pulled (Q-009).
 - **Rejected:** A Docker volume on the VM (not object storage, single copy); S3-compatible storage with MinIO (D-008: images unavailable, the `pgsty/minio` fork declined).
 - **Evidence:** user decision, 2026-12-18 (PROPOSAL approved, supersedes D-008, closes Q-009). No code yet: nothing is uploaded.
+- **Source:** user · confidence high
+
+## D-013 · Category B only
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** The app covers category B only. Student and car keep a category field, because a booking must still check that they match (W-06).
+- **Why:** The school trains for category B only, and the course teacher approved staying on it.
+- **Rejected:** Not stated.
+- **Evidence:** course teacher's approval by email, 2026-12-17 (`INTERVIEW.md`, "Decizii de scope după interviu"); not one of the 18 answers. User decision, 2026-12-28 (PROPOSAL approved).
+- **Source:** user · confidence high
+
+## D-014 · Rule values are data; unconfirmed ones are marked
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** The hour, exam, cancellation and instalment values are stored in the database and the admin can edit them. Each has a source: "school" (with the answer number) or "starting value, not confirmed by the school". Building may go on with the starting values written in Q-017 to Q-033 while those questions stay unanswered. Where a question gives no starting value, none is invented.
+- **Why:** The brief asks for rules as data that the admin edits (T-04); the school left some points unspecified, and they must not pass as its rules.
+- **Rejected:** Not stated.
+- **Evidence:** `docs/brief.md`; `INTERVIEW.md`, "Ce rămâne neclar" (answers 14-17); User decision, 2026-12-28 (PROPOSAL approved; the extension from Q-020 to Q-033 approved separately, the same day).
+- **Source:** user · confidence high
+
+## D-015 · Documents of the student file
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** To start the course: medical certificate, psychological certificate, criminal record, identity card. For DRPCIV: school record, copy of the identity card, request to the commander, criminal record, licence fee. The app shows what is missing from each list. Open: Q-026.
+- **Why:** The school asks for the first list before the course; DRPCIV asks for the second.
+- **Rejected:** Not stated.
+- **Evidence:** `INTERVIEW.md`, answers 1 and 7. User decision, 2026-12-28 (PROPOSAL approved).
+- **Source:** user · confidence high
+
+## D-016 · Theory by group, practice by booking
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** Theory (24 hours) follows the schedule of the student's group and is not booked. Only driving sessions are booked, in the app instead of by phone. Open: Q-021, Q-022.
+- **Why:** The group's schedule is fixed for everyone in it; practice is arranged between instructor and student.
+- **Rejected:** Not stated.
+- **Evidence:** `INTERVIEW.md`, answers 2, 3 and 11; `WEEK.md`, section 1. User decision, 2026-12-28 (PROPOSAL approved).
+- **Source:** user · confidence high
+
+## D-017 · Session block and daily limits
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** A booking takes a 2-hour block: 1h40 of driving and a 20-minute break. A student has at most 2 hours of practice a day; an instructor at most 8 hours a day. The minimum break is 10 minutes after 50, or 20 after 50+50. Open: Q-023; Q-020 for instalments only.
+- **Why:** These are the school's limits and the way its instructor plans a day.
+- **Rejected:** Not stated.
+- **Evidence:** `INTERVIEW.md`, answers 5, 10 and 12. User decision, 2026-12-28 (PROPOSAL approved).
+- **Source:** user · confidence high
+
+## D-018 · Instructor availability by date
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** Instructors enter availability per date, not as a fixed weekly template. An exam is a block in the instructor's calendar and no session can overlap it. Open: Q-024.
+- **Why:** The school says a fixed practice schedule would not be kept even 50%; a plan holds for 2-3 days at most.
+- **Rejected:** A fixed weekly template.
+- **Evidence:** `INTERVIEW.md`, answers 11 and 12; `WEEK.md`, section 3. User decision, 2026-12-28 (PROPOSAL approved).
+- **Source:** user · confidence high
+
+## D-019 · Cars and maintenance
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** Only an authorised school car that is free can be booked. A car in ITP or service takes no sessions. Sessions already booked on it are cancelled, with a proposed new slot (M-07). Open: Q-025.
+- **Why:** The school does not schedule students on a car in ITP or service. What happens to sessions already booked comes from the brief, not from the school.
+- **Rejected:** Not stated.
+- **Evidence:** `INTERVIEW.md`, answers 6 and 18; `docs/brief.md` (notifications). User decision, 2026-12-28 (PROPOSAL approved).
+- **Source:** user · confidence high
+
+## D-020 · Ready for the exam
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** From the school: 24 hours of theory and 30 of practice, of which 2 at night. From the brief: all skills ticked, file complete, payments up to date. Hours outside the locality are not a condition. Open: Q-017, Q-026, Q-027.
+- **Why:** The school calls a student ready after all the hours; the brief adds the other conditions. For hours outside the locality the school said "nu e specificat".
+- **Rejected:** A minimum of hours outside the locality (W-05).
+- **Evidence:** `INTERVIEW.md`, answers 2, 4, 8 and 14; `docs/brief.md` (twist). User decision, 2026-12-28 (PROPOSAL approved).
+- **Source:** user · confidence high
+
+## D-021 · After a failed practical exam
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** The student can be scheduled again after 15 days and after 6 more hours of driving; both conditions are required. Open: Q-018, Q-028, Q-029, Q-030.
+- **Why:** It is the school's rule.
+- **Rejected:** Not stated.
+- **Evidence:** `INTERVIEW.md`, answer 15. User decision, 2026-12-28 (PROPOSAL approved).
+- **Source:** user · confidence high
+
+## D-022 · Cancellation by the student
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** A student can cancel up to 24 hours before the session. After that, or without notice, the session is lost. Open: Q-019, Q-032.
+- **Why:** It is the school's policy.
+- **Rejected:** Not stated.
+- **Evidence:** `INTERVIEW.md`, answer 16. User decision, 2026-12-28 (PROPOSAL approved).
+- **Source:** user · confidence high
+
+## D-023 · Payment in full or in 3 instalments
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** Payment is in full or in 3 instalments, at the 1st, 5th and 10th session. Each instalment covers 5 sessions; with n paid, at most 5 × n sessions are covered. Open: Q-007, Q-019, Q-020, Q-030, Q-031.
+- **Why:** The school ties the practice sessions to the instalments paid.
+- **Rejected:** Not stated.
+- **Evidence:** `INTERVIEW.md`, answer 17. User decision, 2026-12-28 (PROPOSAL approved).
+- **Source:** user · confidence high
+
+## D-024 · No chat for now
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** The chat the school suggested is out of scope and optional, only if time remains. The instructor's observations on a session stay in scope. Open: Q-033, Q-034.
+- **Why:** The observations are already in the requirements; the lab teacher confirmed that the chat is optional.
+- **Rejected:** Building the chat now.
+- **Evidence:** `INTERVIEW.md`, answer 13 and "Decizii de scope după interviu" (lab teacher, 2026-12-17). User decision, 2026-12-28 (PROPOSAL approved).
 - **Source:** user · confidence high
