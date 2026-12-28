@@ -15,7 +15,7 @@
 - Q-004 · How are screens screenshotted (Playwright command, login state, seed data)?
 - Q-005 · Which runner does CI use: Graffino self-hosted (`[self-hosted, graffino]`) or GitHub-hosted (`ubuntu-latest`)? · _answered_
 - Q-006 · What are the design tokens (colors, type, spacing) and any brand of the school?
-- Q-007 · How are instalment payments processed (provider, or only tracked by hand)?
+- Q-007 · How are instalment payments processed (provider, or only tracked by hand)? · _answered_
 - Q-008 · Which real notification channel runs in production: SMS via SMSLink.ro, email via Brevo, or both?
 - Q-009 · Which object storage runs locally and in production? · _answered_
 - Q-010 · Should the app and the migrations connect to Postgres as a user without superuser rights?
@@ -87,9 +87,11 @@
 - **Who answers:** The user / designer
 
 ## Q-007 · How are instalment payments processed (provider, or only tracked by hand)?
-- **Status:** open
+- **Status:** answered 2026-12-28
 - **Blocks:** the payments feature
 - **Who answers:** The user (brief)
+- **Answer:** Only by hand: the admin records each payment (amount, date, instalment); no online payment provider. Own decision (user), not from the interview.
+- **Recorded as:** D-039
 
 ## Q-008 · Which real notification channel runs in production: SMS via SMSLink.ro, email via Brevo, or both?
 - **Status:** open

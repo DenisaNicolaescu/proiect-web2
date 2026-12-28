@@ -44,6 +44,7 @@
 - D-036 · Late cancellation and lateness
 - D-037 · Who reads the observations
 - D-038 · Instructors and cars in the seed
+- D-039 · Payments recorded by hand
 
 ---
 
@@ -250,7 +251,7 @@
 ## D-023 · Payment in full or in 3 instalments
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** Payment is in full or in 3 instalments, at the 1st, 5th and 10th session. Each instalment covers 5 sessions; with n paid, at most 5 × n sessions are covered. Open: Q-007, Q-019, Q-020.
+- **Rule:** Payment is in full or in 3 instalments, at the 1st, 5th and 10th session. Each instalment covers 5 sessions; with n paid, at most 5 × n sessions are covered. Open: Q-019, Q-020.
 - **Why:** The school ties the practice sessions to the instalments paid.
 - **Rejected:** Not stated.
 - **Evidence:** `INTERVIEW.md`, answer 17. User decision, 2026-12-28 (PROPOSAL approved).
@@ -389,4 +390,13 @@
 - **Why:** The real sessions do not overlap, so one pair is enough.
 - **Rejected:** Not stated.
 - **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-035. Context: `INTERVIEW.md`, answer 18 (3 instructors, 3 cars); `WEEK.md`, sections 2 and 3.
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-039 · Payments recorded by hand
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** The admin records each payment by hand: amount, date, instalment. There is no online payment provider.
+- **Why:** The brief asks for a payment plan, payments received and arrears, not for online payment.
+- **Rejected:** An online payment provider.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-007. Context: `docs/brief.md` (payments).
 - **Source:** own decision (user), not from the interview · confidence high
