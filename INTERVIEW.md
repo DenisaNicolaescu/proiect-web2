@@ -146,7 +146,18 @@ Am trimis întrebările pentru twist:
 
 ## Ce am aflat și ce schimb în produs
 
-Se completează după aprobarea deciziilor D- (vezi DECISIONS.md).
+- Doar categoria B (D-013, aprobarea profesorului de curs).
+- Valorile regulilor sunt date, editabile de administrator; cele neconfirmate de școală sunt marcate (D-014).
+- Dosarul: documentele pentru începerea cursului și pentru DRPCIV (D-015, răspunsurile 1 și 7).
+- Teoria urmează grupa; în aplicație se rezervă doar ședințele de practică, în loc de telefon (D-016, răspunsurile 2, 3 și 11).
+- O ședință e un bloc de 2 ore; cursantul face maxim 2 ore pe zi, instructorul maxim 8, cu pauze (D-017, răspunsurile 5, 10 și 12).
+- Instructorul își trece disponibilitatea pe zile, nu un program fix; examenul îi blochează calendarul (D-018, răspunsurile 11 și 12).
+- O mașină la revizie sau ITP nu primește ședințe (D-019, răspunsul 18).
+- Gata de examen: 24 de ore de teorie, 30 de practică, din care 2 noaptea, plus dosarul și plățile (D-020, răspunsurile 4, 8 și 14).
+- După un respins la practic: reprogramare după 15 zile și după 6 ore în plus (D-021, răspunsul 15).
+- Anularea se face cu 24 de ore înainte; altfel ședința se pierde (D-022, răspunsul 16).
+- Plata integral sau în 3 rate, fiecare pentru 5 ședințe (D-023, răspunsul 17).
+- Chat-ul propus nu intră acum (D-024, răspunsul 13).
 
 
 ## Ce rămâne neclar
