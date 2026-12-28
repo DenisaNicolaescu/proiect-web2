@@ -5,7 +5,8 @@
 - **Canal și date:**
   - 2026-12-11, telefon (acordul) și WhatsApp, 17:04 – 20:21
   - 2026-12-16, WhatsApp, 10:30 – 15:41
-  - <DATA>, WhatsApp (întrebările pentru twist)
+  - 2026-12-27 (întrebările) și 2026-12-28 (răspunsurile, 11:49 – 11:54), WhatsApp
+- **Durata:** trei discuții pe WhatsApp (în jur de 3 ore cu pauze, 11.12; aproximativ o oră, 16.12; câteva minute, 28.12) și un apel pe 11.12
 
 
 ---
@@ -117,43 +118,56 @@ Am cerut programul pe 2–3 zile, cum spusese că se poate. A trimis programul l
 
 ---
 
-## Discuția 3 · <DATA>, WhatsApp
+## Discuția 3 · 2026-12-27 / 2026-12-28, WhatsApp
 
-<Aici adaug întrebările trimise și răspunsurile lui, citate exact, după același model.>
+Am trimis întrebările pentru twist:
+1.Din cele 30 de ore de practică, trebuie făcute unele noaptea sau în afara localității? Dacă da, câte?
+2.Dacă un cursant e respins la examenul practic, după cât timp se poate programa din nou? Trebuie să facă ore în plus? Dacă da, câte?
+3.Dacă un cursant vrea să anuleze o ședință, cu cât timp înainte trebuie să anunțe? Se întâmplă ceva dacă anunță prea târziu?
+4.Plata se poate face în rate? Dacă un cursant nu a plătit rata, mai poate face ore de condus?
+5.Câți instructori și câte mașini are școala? Când o mașină e la ITP sau la revizie, ce faceți cu ședințele programate pe ea?
 
 ### 14. Ore de noapte sau în afara localității
-> „<răspunsul>”
+> „Conducere de noapte obligatoriu 2 ore, conducere in afara localității nu e specificat”
 
 ### 15. Reprogramarea după un respins la examen
-> „<răspunsul>”
+> „Dacă e respins la examenul practic se poate programa după 15 zile dar după efectuarea a 6 ore de conducere”
 
 ### 16. Politica de anulare
-> „<răspunsul>”
+> „Poate anula o ședință de conducere cu 24 ore înaintea programării,  dacă nu anunță pierde sedinta”
 
 ### 17. Plata în rate și rezervările
-> „<răspunsul>”
+> „Plata se poate face in rate sau total . La rate se fac ore de practică in funcție de ratele plătite.  Adică sunt 3 rate . La prima ședință după care poate face 5 ședințe de condus , la a  5 a ședință din nou 5 ședințe si la a10a ședință după care face restul de 5 sedinte”
 
 ### 18. Instructorii, mașinile și mentenanța
-> „<răspunsul>”
+> „3 instructori, 3 mașini. La revizie sau ITP nu se programează elevi pentru sedinte”
 
 ---
 
 ## Ce am aflat și ce schimb în produs
 
-<Completez după ce aprob deciziile D- care citează răspunsurile de mai sus”.>
+Se completează după aprobarea deciziilor D- (vezi DECISIONS.md).
 
 - 
 - 
 
 ## Ce rămâne neclar
 
-<Întrebările Q- deschise, cu numărul răspunsului de care țin.>
+Școala nu a spus explicit următoarele. Le-am notat ca întrebări deschise în
+`docs/agents/OPEN-QUESTIONS.md`. În aplicație sunt reguli pe care administratorul
+le poate schimba, cu o valoare de pornire.
 
-- 
+- de la ce oră o ședință contează ca oră de noapte (răspunsul 14);
+- dacă cele 6 ore după un respins se adaugă peste cele 30 (răspunsul 15);
+- ce se întâmplă cu o ședință pierdută la anulare târzie (răspunsul 16);
+- dacă o „ședință” din regula ratelor înseamnă 2 ore (răspunsul 17);
+- conducerea în afara localității: „nu e specificat”, deci nu e regulă de eligibilitate (răspunsul 14).
 
 ## Decizii de scope după interviu
 
 - **Doar categoria B.** Școala pregătește doar pentru categoria B, iar profesorul de curs a aprobat pe email, pe 2026-12-17, să rămân doar pe categoria B și să scriu asta în README, la scope.
 - **Chat-ul propus la răspunsul 13 nu intră acum.** Profesorul de laborator mi-a confirmat pe 2026-12-17 că observațiile instructorului la ședință sunt deja în cerințe, iar chat-ul e opțional, doar dacă îmi rămâne timp.
 
+## Feedback după demo pe live
 
+Neefectuat încă. Îl adaug după demo pe https://startauto.duckdns.org, cu data lui.
