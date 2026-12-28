@@ -152,9 +152,9 @@ Am trimis întrebările pentru twist:
 - Teoria urmează grupa; în aplicație se rezervă doar ședințele de practică, în loc de telefon (D-016, răspunsurile 2, 3 și 11).
 - O ședință e un bloc de 2 ore; cursantul face maxim 2 ore pe zi, instructorul maxim 8, cu pauze (D-017, răspunsurile 5, 10 și 12).
 - Instructorul își trece disponibilitatea pe zile, nu un program fix; examenul îi blochează calendarul (D-018, răspunsurile 11 și 12).
-- O mașină la revizie sau ITP nu primește ședințe (D-019, răspunsul 18).
-- Gata de examen: 24 de ore de teorie, 30 de practică, din care 2 noaptea, plus dosarul și plățile (D-020, răspunsurile 4, 8 și 14).
-- După un respins la practic: reprogramare după 15 zile și după 6 ore în plus (D-021, răspunsul 15).
+- Se rezervă doar o mașină autorizată a școlii, liberă; o mașină la revizie sau ITP nu primește ședințe (D-019, răspunsurile 6 și 18).
+- Gata de examen: din interviu, 24 de ore de teorie și 30 de practică, din care 2 noaptea; din fișa proiectului, abilitățile bifate, dosarul complet și plata la zi (D-020, răspunsurile 2, 4, 8 și 14).
+- După un respins la practic: reprogramare după 15 zile și după încă 6 ore de conducere (Q-018) (D-021, răspunsul 15).
 - Anularea se face cu 24 de ore înainte; altfel ședința se pierde (D-022, răspunsul 16).
 - Plata integral sau în 3 rate, fiecare pentru 5 ședințe (D-023, răspunsul 17).
 - Chat-ul propus nu intră acum (D-024, răspunsul 13).
