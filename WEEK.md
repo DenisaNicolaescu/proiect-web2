@@ -61,7 +61,7 @@ Marți, joi și duminică nu are ore. După 02.09 grupa a terminat teoria.
 | 05–06.10 | luni 05.10, 12–14 · marți 06.10, 18–20 | 4 |
 | **Total** | 15 ședințe | **30** |
 
-Totalul de 30 de ore se potrivește cu minimul spus la răspunsul 4. Ședința de marți 29.09, 21–23, e seara târziu. Dacă ea contează ca „oră de noapte”, se lămurește la răspunsul 14.
+Totalul de 30 de ore se potrivește cu minimul spus la răspunsul 4. Școala cere 2 ore de conducere de noapte (răspunsul 14), dar nu a spus de la ce oră contează o ședință ca oră de noapte. De aceea nu pot spune sigur dacă ședința de marți 29.09, 21–23, e cea de noapte (vezi INTERVIEW.md, „Ce rămâne neclar”).
 
 **Săptămâna folosită ca seed** e 21–27.09.2026, cea mai plină din parcurs (5 ședințe în 5 zile).
 
@@ -82,7 +82,8 @@ Totalul de 30 de ore se potrivește cu minimul spus la răspunsul 4. Ședința d
 
 ---
 
-## Ce lipsește și se cere încă
+## Ce știm despre instructori și mașini
 
-- **Mașinile:** câte are școala și când sunt la ITP sau revizie (răspunsul 18).
-- **Mai mulți instructori:** programul de mai sus e al unui singur instructor.
+- Școala are **3 instructori și 3 mașini** (răspunsul 18). Programul de mai sus e al unuia dintre instructori.
+- Când o mașină e la revizie sau ITP, pe ea nu se programează ședințe (răspunsul 18).
+- Pauzele instructorului sunt date ca regulă (răspunsurile 10 și 12), nu ca program cu pauzele marcate.
