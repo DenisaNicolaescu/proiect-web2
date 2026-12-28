@@ -63,7 +63,7 @@ Marți, joi și duminică nu are ore. După 02.09 grupa a terminat teoria.
 
 Totalul de 30 de ore se potrivește cu minimul spus la răspunsul 4. Școala cere 2 ore de conducere de noapte (răspunsul 14), dar nu a spus de la ce oră contează o ședință ca oră de noapte. De aceea nu pot spune sigur dacă ședința de marți 29.09, 21–23, e cea de noapte (vezi INTERVIEW.md, „Ce rămâne neclar”).
 
-**Săptămâna folosită ca seed** e 21–27.09.2026, cea mai plină din parcurs (5 ședințe în 5 zile).
+**Săptămâna folosită ca seed** e 28.09–04.10.2026, cea mai plină din parcurs (6 ședințe, 12 ore), care include și ședința de seară de marți 29.09, 21–23.
 
 ---
 

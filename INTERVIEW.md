@@ -148,8 +148,6 @@ Am trimis întrebările pentru twist:
 
 Se completează după aprobarea deciziilor D- (vezi DECISIONS.md).
 
-- 
-- 
 
 ## Ce rămâne neclar
 
