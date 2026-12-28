@@ -30,6 +30,20 @@
 - D-022 · Cancellation by the student
 - D-023 · Payment in full or in 3 instalments
 - D-024 · No chat for now
+- D-025 · Theory before practice
+- D-026 · Missed theory classes
+- D-027 · What counts in the instructor's 8 hours
+- D-028 · Booking window
+- D-029 · No fixed instructor-car pairs
+- D-030 · Complete file for the exam
+- D-031 · Skills list
+- D-032 · After a failed theory exam
+- D-033 · Counting the 15 days after a failed practical exam
+- D-034 · Prices are entered by the admin
+- D-035 · Payment before booking
+- D-036 · Late cancellation and lateness
+- D-037 · Who reads the observations
+- D-038 · Instructors and cars in the seed
 
 ---
 
@@ -155,16 +169,16 @@
 ## D-014 · Rule values are data; unconfirmed ones are marked
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** The hour, exam, cancellation and instalment values are stored in the database and the admin can edit them. Each has a source: "school" (with the answer number) or "starting value, not confirmed by the school". Building may go on with the starting values written in Q-017 to Q-033 while those questions stay unanswered. Where a question gives no starting value, none is invented.
+- **Rule:** The hour, exam, cancellation and instalment values are stored in the database and the admin can edit them. Each has a source: "school" (with the answer number), "own decision, not confirmed by the school" or "starting value, not confirmed by the school". Building may go on with the starting values written in Q-017 to Q-020 while those questions stay unanswered. Where a question gives no starting value, none is invented.
 - **Why:** The brief asks for rules as data that the admin edits (T-04); the school left some points unspecified, and they must not pass as its rules.
 - **Rejected:** Not stated.
-- **Evidence:** `docs/brief.md`; `INTERVIEW.md`, "Ce rămâne neclar" (answers 14-17); User decision, 2026-12-28 (PROPOSAL approved; the extension from Q-020 to Q-033 approved separately, the same day).
+- **Evidence:** `docs/brief.md`; `INTERVIEW.md`, "Ce rămâne neclar" (answers 14-17); User decision, 2026-12-28 (PROPOSAL approved; the extension from Q-020 to Q-033 approved separately, the same day; the source "own decision" added and the starting values limited to Q-017 to Q-020, PROPOSAL approved, the same day).
 - **Source:** user · confidence high
 
 ## D-015 · Documents of the student file
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** To start the course: medical certificate, psychological certificate, criminal record, identity card. For DRPCIV: school record, copy of the identity card, request to the commander, criminal record, licence fee. The app shows what is missing from each list. Open: Q-026.
+- **Rule:** To start the course: medical certificate, psychological certificate, criminal record, identity card. For DRPCIV: school record, copy of the identity card, request to the commander, criminal record, licence fee. The app shows what is missing from each list.
 - **Why:** The school asks for the first list before the course; DRPCIV asks for the second.
 - **Rejected:** Not stated.
 - **Evidence:** `INTERVIEW.md`, answers 1 and 7. User decision, 2026-12-28 (PROPOSAL approved).
@@ -173,7 +187,7 @@
 ## D-016 · Theory by group, practice by booking
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** Theory (24 hours) follows the schedule of the student's group and is not booked. Only driving sessions are booked, in the app instead of by phone. Open: Q-021, Q-022.
+- **Rule:** Theory (24 hours) follows the schedule of the student's group and is not booked. Only driving sessions are booked, in the app instead of by phone.
 - **Why:** The group's schedule is fixed for everyone in it; practice is arranged between instructor and student.
 - **Rejected:** Not stated.
 - **Evidence:** `INTERVIEW.md`, answers 2, 3 and 11; `WEEK.md`, section 1. User decision, 2026-12-28 (PROPOSAL approved).
@@ -182,7 +196,7 @@
 ## D-017 · Session block and daily limits
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** A booking takes a 2-hour block: 1h40 of driving and a 20-minute break. A student has at most 2 hours of practice a day; an instructor at most 8 hours a day. The minimum break is 10 minutes after 50, or 20 after 50+50. Open: Q-023; Q-020 for instalments only.
+- **Rule:** A booking takes a 2-hour block: 1h40 of driving and a 20-minute break. A student has at most 2 hours of practice a day; an instructor at most 8 hours a day. The minimum break is 10 minutes after 50, or 20 after 50+50. Open: Q-020, for instalments only.
 - **Why:** These are the school's limits and the way its instructor plans a day.
 - **Rejected:** Not stated.
 - **Evidence:** `INTERVIEW.md`, answers 5, 10 and 12. User decision, 2026-12-28 (PROPOSAL approved).
@@ -191,7 +205,7 @@
 ## D-018 · Instructor availability by date
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** Instructors enter availability per date, not as a fixed weekly template. An exam is a block in the instructor's calendar and no session can overlap it. Open: Q-024.
+- **Rule:** Instructors enter availability per date, not as a fixed weekly template. An exam is a block in the instructor's calendar and no session can overlap it.
 - **Why:** The school says a fixed practice schedule would not be kept even 50%; a plan holds for 2-3 days at most.
 - **Rejected:** A fixed weekly template.
 - **Evidence:** `INTERVIEW.md`, answers 11 and 12; `WEEK.md`, section 3. User decision, 2026-12-28 (PROPOSAL approved).
@@ -200,7 +214,7 @@
 ## D-019 · Cars and maintenance
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** Only an authorised school car that is free can be booked. A car in ITP or service takes no sessions. Sessions already booked on it are cancelled, with a proposed new slot (M-07). Open: Q-025.
+- **Rule:** Only an authorised school car that is free can be booked. A car in ITP or service takes no sessions. Sessions already booked on it are cancelled, with a proposed new slot (M-07).
 - **Why:** The school does not schedule students on a car in ITP or service. What happens to sessions already booked comes from the brief, not from the school.
 - **Rejected:** Not stated.
 - **Evidence:** `INTERVIEW.md`, answers 6 and 18; `docs/brief.md` (notifications). User decision, 2026-12-28 (PROPOSAL approved).
@@ -209,7 +223,7 @@
 ## D-020 · Ready for the exam
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** From the school: 24 hours of theory and 30 of practice, of which 2 at night. From the brief: all skills ticked, file complete, payments up to date. Hours outside the locality are not a condition. Open: Q-017, Q-026, Q-027.
+- **Rule:** From the school: 24 hours of theory and 30 of practice, of which 2 at night. From the brief: all skills ticked, file complete, payments up to date. Hours outside the locality are not a condition. Open: Q-017.
 - **Why:** The school calls a student ready after all the hours; the brief adds the other conditions. For hours outside the locality the school said "nu e specificat".
 - **Rejected:** A minimum of hours outside the locality (W-05).
 - **Evidence:** `INTERVIEW.md`, answers 2, 4, 8 and 14; `docs/brief.md` (twist). User decision, 2026-12-28 (PROPOSAL approved).
@@ -218,7 +232,7 @@
 ## D-021 · After a failed practical exam
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** The student can be scheduled again after 15 days and after 6 more hours of driving; both conditions are required. Open: Q-018, Q-028, Q-029, Q-030.
+- **Rule:** The student can be scheduled again after 15 days and after 6 more hours of driving; both conditions are required. Open: Q-018.
 - **Why:** It is the school's rule.
 - **Rejected:** Not stated.
 - **Evidence:** `INTERVIEW.md`, answer 15. User decision, 2026-12-28 (PROPOSAL approved).
@@ -227,7 +241,7 @@
 ## D-022 · Cancellation by the student
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** A student can cancel up to 24 hours before the session. After that, or without notice, the session is lost. Open: Q-019, Q-032.
+- **Rule:** A student can cancel up to 24 hours before the session. After that, or without notice, the session is lost. Open: Q-019.
 - **Why:** It is the school's policy.
 - **Rejected:** Not stated.
 - **Evidence:** `INTERVIEW.md`, answer 16. User decision, 2026-12-28 (PROPOSAL approved).
@@ -236,7 +250,7 @@
 ## D-023 · Payment in full or in 3 instalments
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** Payment is in full or in 3 instalments, at the 1st, 5th and 10th session. Each instalment covers 5 sessions; with n paid, at most 5 × n sessions are covered. Open: Q-007, Q-019, Q-020, Q-030, Q-031.
+- **Rule:** Payment is in full or in 3 instalments, at the 1st, 5th and 10th session. Each instalment covers 5 sessions; with n paid, at most 5 × n sessions are covered. Open: Q-007, Q-019, Q-020.
 - **Why:** The school ties the practice sessions to the instalments paid.
 - **Rejected:** Not stated.
 - **Evidence:** `INTERVIEW.md`, answer 17. User decision, 2026-12-28 (PROPOSAL approved).
@@ -245,8 +259,134 @@
 ## D-024 · No chat for now
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** The chat the school suggested is out of scope and optional, only if time remains. The instructor's observations on a session stay in scope. Open: Q-033, Q-034.
+- **Rule:** The chat the school suggested is out of scope and optional, only if time remains. The instructor's observations on a session stay in scope. Open: Q-034.
 - **Why:** The observations are already in the requirements; the lab teacher confirmed that the chat is optional.
 - **Rejected:** Building the chat now.
 - **Evidence:** `INTERVIEW.md`, answer 13 and "Decizii de scope după interviu" (lab teacher, 2026-12-17). User decision, 2026-12-28 (PROPOSAL approved).
 - **Source:** user · confidence high
+
+## D-025 · Theory before practice
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** Driving sessions can be booked only after the 24 theory hours are done. The admin can switch the rule on or off.
+- **Why:** It follows the order of the states in the brief.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-021. Context: `docs/brief.md` (states of the student file).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-026 · Missed theory classes
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** Missed theory hours do not count as done; the student makes them up with another group. The admin records attendance. The admin can edit the 24-hour minimum.
+- **Why:** The exam requires all the theory hours, so a missed hour cannot count as done.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-022. Context: `INTERVIEW.md`, answer 8 (all theory hours needed).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-027 · What counts in the instructor's 8 hours
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** Booked 2-hour blocks count, breaks included, so at most 4 sessions a day. Time at an exam does not count, but it still blocks the calendar (D-018). The admin can edit the 8-hour limit.
+- **Why:** The brief limits driving hours, and whole blocks are simple to check.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-023. Context: `docs/brief.md` (twist).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-028 · Booking window
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** Sessions are Monday to Saturday; the first starts at 08:00 and the last ends at 23:00. A student books at most 3 calendar days ahead. The admin can edit the days, the hours and the number of days.
+- **Why:** It fits the real sessions of student C1 and the school's remark that a plan holds for 2-3 days.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-024. Context: `WEEK.md`, section 2; `INTERVIEW.md`, answers 11 and 12 (starting points, not rules of the school).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-029 · No fixed instructor-car pairs
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** An instructor can use any free car of the right category; the server assigns one at booking. This is how booking works, not a value the admin edits.
+- **Why:** One car in maintenance does not block an instructor.
+- **Rejected:** Fixed pairs.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-025. Context: `docs/brief.md` (a slot is an instructor and a car free at the same time).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-030 · Complete file for the exam
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** Every document on both lists of D-015 is required. The criminal record and the identity card are uploaded once and count for both lists. The admin can edit the list.
+- **Why:** It covers everything the school named without asking for the same document twice.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-026. Context: `INTERVIEW.md`, answers 1 and 7 (the two lists).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-031 · Skills list
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** The list starts with lateral parking and roundabout, both required for the exam. The admin can edit the list.
+- **Why:** They are the only two skills the brief names, so none is invented.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-027. Context: `docs/brief.md` (progress).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-032 · After a failed theory exam
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** 0 days of waiting and 0 extra hours. The admin can edit both values.
+- **Why:** The school gave limits only for the practical exam.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-028. Context: `INTERVIEW.md`, answer 15 (practical exam only).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-033 · Counting the 15 days after a failed practical exam
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** The new exam date is at least 15 days after the date of the failed exam, the 15th day included. Both conditions of D-021, the days and the 6 hours, apply again after each failure. The admin can edit the number of days.
+- **Why:** Counting from one exam date to the next gives a clear limit to test.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-029. Context: `INTERVIEW.md`, answer 15 (the 15 days).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-034 · Prices are entered by the admin
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** The admin enters the total, the instalments and the price of the 6 extra hours after a failed practical exam; until then the app shows them as not set. The 6 hours are paid separately, before they are booked. The admin can edit all the amounts and whether the extra hours are paid separately.
+- **Why:** The 3 instalments cover only the 15 sessions, and no price is invented.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-030. Context: `INTERVIEW.md`, answer 17 (3 instalments, 5 sessions each).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-035 · Payment before booking
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** The instalment is paid before the sessions it covers are booked: sessions 1-5 need the first, 6-10 the second, 11-15 the third. The admin can switch the rule on or off.
+- **Why:** The brief blocks a booking when the due instalment is unpaid and asks for a configurable rule.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-031. Context: `docs/brief.md` (payments).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-036 · Late cancellation and lateness
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** The 24-hour rule of D-022 has no exceptions, and being late has no automatic effect. The admin can edit the 24 hours.
+- **Why:** The app cannot verify an illness or a traffic delay.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-032. Context: `INTERVIEW.md`, answers 13 and 16 (the situations and the rule).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-037 · Who reads the observations
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** A student reads the observations on their own sessions, an instructor those on the sessions they teach, and the admin all of them. This is access control, fixed in code and tested, not a value the admin edits.
+- **Why:** A wrong setting could expose one student's observations to another.
+- **Rejected:** Observations access as an admin setting.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-033. Context: `docs/REQUIREMENTS.md`, M-08 (an instructor sees only their own sessions).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-038 · Instructors and cars in the seed
+- **Status:** approved
+- **Date:** 2026-12-28
+- **Rule:** Instructors are named I1, I2, I3 and cars "Mașina 1", "Mașina 2", "Mașina 3", with no number plates. All seeded sessions get I1 and Mașina 1. The seed and `WEEK.md` say that this assignment is the author's choice, not real data.
+- **Why:** The real sessions do not overlap, so one pair is enough.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-035. Context: `INTERVIEW.md`, answer 18 (3 instructors, 3 cars); `WEEK.md`, sections 2 and 3.
+- **Source:** own decision (user), not from the interview · confidence high

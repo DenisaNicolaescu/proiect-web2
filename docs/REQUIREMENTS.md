@@ -43,7 +43,7 @@ Sources: T-01 to T-04 from [brief.md](brief.md), "Cerințe tehnice specifice"; T
 | T-13 | Repo public pe GitHub, minim 25 de commit-uri pe minim 8 zile diferite, mesaje descriptive | PARTIAL: public, still below both minimums | - | none; `git log --format=%ad --date=short \| sort \| uniq -c` | https://github.com/DenisaNicolaescu/proiect-web2/commits/main |
 | T-14 | README.md: ce face aplicația, rulare locală în 5 minute, variabile de mediu, o diagramă de arhitectură, ce e gata și ce nu | PARTIAL: no diagram, no list of what is done | `README.md:1` | none | - |
 | T-15 | SUBMISSION.md cu self-check-ul Definition of Done, în formatul din secțiunea 5 | PARTIAL: format in place, every item TODO | `SUBMISSION.md:1` | none | - |
-| T-16 | docs/agents/DECISIONS.md: minim 8 decizii D- aprobate | PARTIAL: 23 approved, no test | `docs/agents/DECISIONS.md:10` | none; CI step `ledger-lint.py` checks the format | - |
+| T-16 | docs/agents/DECISIONS.md: minim 8 decizii D- aprobate | PARTIAL: 37 approved, no test | `docs/agents/DECISIONS.md:10` | none; CI step `ledger-lint.py` checks the format | - |
 | T-17 | AI_LOG.md: minim 10 intrări | OK | `AI_LOG.md:7` (11 entries, 2026-12-16 to 2026-12-23) | none; `grep -c "^## Sesiunea" AI_LOG.md` → 11 | - |
 | T-18 | Responsive și accesibil la nivel de bază: navigare din tastatură, label-uri pe inputuri, contrast decent | TODO | - | - | - |
 | T-19 | Secrete în .env, niciodată în repo | PARTIAL: `.env` is git-ignored, CI fails if it is tracked, and a missing variable stops the server; nothing scans for keys | `.gitignore:3`, `scripts/check-deliverables.sh:33`, `server/src/config.ts:12` | `refuses a missing or empty %s and names it` | - |
