@@ -106,3 +106,33 @@ Acest fișier documentează folosirea asistenților AI în proiectul P32 (Școal
 - **Ce am primit:** Pașii, iar comenzile le-am rulat eu pe server.
 - **Ce am respins sau corectat și de ce:** Azure a refuzat Sweden Central din cauza politicii abonamentului de student. Am căutat regiunile permise și am ales Austria East. Amprenta serverului am citit-o din portalul Azure și am comparat-o cu cea din terminal înainte să accept conexiunea. Primul deploy a picat la urcarea imaginii în GHCR, nu unde anunța documentul, așa că am cerut ca DEPLOY.md să fie corectat cu ce s-a întâmplat de fapt. A mers la re-run.
 - **Ce am învățat:** Documentația scrisă înainte de primul deploy trebuie corectată după, cu ce s-a întâmplat de fapt.
+
+---
+
+## Sesiunea 12 — 26 decembrie 2026 · Documentația după primul deploy
+
+- **Data:** 2026-12-26
+- **Ce am cerut:** Să pun URL-ul live în README și să corecteze DEPLOY.md cu ce s-a întâmplat la primul deploy.
+- **Ce am primit:** PR #7, cu URL-ul în README, cerințele de deploy pe OK și DEPLOY.md corectat: primul deploy a picat la urcarea imaginii, nu la pull.
+- **Ce am respins sau corectat și de ce:** Agentul a găsit rânduri vechi în REQUIREMENTS.md. L-am lăsat să le treacă pe OK doar unde avea dovadă de pe live. T-11 a rămas PARTIAL, pentru că twist-ul nu are încă teste. Deploy #2 a mers din prima.
+- **Ce am învățat:** Trebuie verificată și dovada, nu doar statusul.
+
+---
+
+## Sesiunea 13 — 26 decembrie 2026 · Interviul și săptămâna reală
+
+- **Data:** 2026-12-26
+- **Ce am cerut:** Să pun în formă de fișier conversațiile mele cu școala, pentru INTERVIEW.md și WEEK.md.
+- **Ce am primit:** O structură în care citatele din WhatsApp erau copiate exact și orele din capturile ARR numărate. Interviul, acordul și alegerea a ce intră în fișiere au fost ale mele.
+- **Ce am respins sau corectat și de ce:** Am verificat citatele cu conversația. Din capturile ARR am acoperit CNP-ul, numele cursantei și al profesorului.Doar școala și proprietarul apar cu nume, pentru că doar el și-a dat acordul. Ceilalți sunt C1–C8 și P1.
+- **Ce am învățat:** Ce urc într-un repo public rămâne în istoric, deci verific înainte de commit.
+
+---
+
+## Sesiunea 14 — 28 decembrie 2026 · Răspunsurile școlii și deciziile
+
+- **Data:** 2026-12-28
+- **Ce am cerut:** Am adăugat eu în INTERVIEW.md răspunsurile școlii pentru twist și i-am cerut agentului să verifice să nu fie nume sau CNP-uri, apoi să facă din interviu propuneri de decizii și întrebări deschise.
+- **Ce am primit:** Verificarea datelor personale și PR #8 cu interviul, PR #9 cu deciziile D-013–D-024 și „doar categoria B” în README, PR #10 cu deciziile mele pentru ce n-a spus școala.
+- **Ce am respins sau corectat și de ce:** Am schimbat săptămâna de seed pe cea mai plină. La observații am ales ca elevul să le vadă pe ale lui, cum a zis școala. Am corectat sursele la trei decizii, ca să nu pară că vin de la școală când vin din fișă.
+- **Ce am învățat:** Pot decide eu o regulă, dar trebuie să scriu că e decizia mea, nu a școlii.
