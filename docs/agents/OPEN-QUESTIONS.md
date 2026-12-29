@@ -44,9 +44,9 @@
 - Q-033 · Who can read the instructor's observations on a session? · _answered_
 - Q-034 · Do students log in with an email, a phone number or a code? · _answered_
 - Q-035 · Which instructor and car go on the seeded sessions, and how are the other instructors and cars named? · _answered_
-- Q-036 · Which sender address and domain does Brevo use in production?
-- Q-037 · How long are the documents in the student file kept? · _investigating_
-- Q-038 · How far ahead does the app look for a new slot when the school cancels, and what happens if there is none?
+- Q-036 · Which sender address and domain does Brevo use in production? · _answered_
+- Q-037 · How long are the documents in the student file kept? · _answered_
+- Q-038 · How far ahead does the app look for a new slot when the school cancels, and what happens if there is none? · _answered_
 
 ---
 
@@ -302,20 +302,25 @@
 - **Recorded as:** D-038
 
 ## Q-036 · Which sender address and domain does Brevo use in production?
-- **Status:** open
+- **Status:** answered 2026-12-29
 - **Blocks:** production email: password links, reminders, cancellations (D-041, D-042)
 - **Who answers:** The user, when the Brevo account is set up
 - **Context:** The live site is on a DuckDNS subdomain (D-011). Not checked yet: whether DuckDNS allows the DNS records Brevo needs to authenticate a domain, and whether a single verified address is enough for the emails to arrive.
+- **Answer:** The project author's own verified email address, with the display name "Start Auto"; the DuckDNS domain is not used for email. Some messages may land in spam. Own decision (user), not from the interview.
+- **Recorded as:** D-057
 
 ## Q-037 · How long are the documents in the student file kept?
-- **Status:** investigating
+- **Status:** answered 2026-12-29
 - **Blocks:** deleting student documents (D-012, D-015)
 - **Who answers:** The user; the school was not asked
 - **Context:** The file holds sensitive documents: medical and psychological certificates, the criminal record, the identity card. Not checked: whether the law makes the school keep any of them for a period.
-- **Proposed answer:** The documents are deleted when the course ends, or earlier at the student's request; the admin can edit the rule. Own decision (user), not from the interview; the decision PROPOSAL waits for approval.
+- **Answer:** No automatic deletion: documents stay until the admin deletes them, and a student can ask for deletion. Own decision (user), not from the interview.
+- **Recorded as:** D-050
 
 ## Q-038 · How far ahead does the app look for a new slot when the school cancels, and what happens if there is none?
-- **Status:** open
+- **Status:** answered 2026-12-29
 - **Blocks:** the rescheduling proposal (M-07, D-046)
 - **Who answers:** The user
 - **Context:** Students book at most 3 calendar days ahead (D-028) and instructors enter availability by date (D-018), so there can be no valid slot in that window. D-046 does not say whether the proposal keeps the same limit, or what the student sees when nothing is free.
+- **Answer:** A proposal searches up to 14 days ahead (editable); the 3-day limit applies only to the student's own bookings. If nothing is found, the student is told and picks a slot later. Own decision (user), not from the interview.
+- **Recorded as:** D-056

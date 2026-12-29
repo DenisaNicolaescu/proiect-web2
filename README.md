@@ -32,7 +32,7 @@ by the course teacher on 2026-12-17. This is the agreed scope; what is built so 
 a minimum of hours outside the locality, ARR or DRPCIV integration, invoices and accounting,
 a mobile app, languages other than Romanian, several schools.
 
-The reasons are in [docs/agents/DECISIONS.md](docs/agents/DECISIONS.md) (D-013 to D-049; the
+The reasons are in [docs/agents/DECISIONS.md](docs/agents/DECISIONS.md) (D-013 to D-057; the
 scope is D-049).
 
 ## Stack
@@ -72,6 +72,7 @@ otherwise. The admin will be able to edit the rule values (D-014).
 | Instalments | in full, or 3 instalments of 5 sessions each | answer 17 (D-023) |
 | Length of a session in the instalment rule | 2 hours | starting value, not confirmed by the school (Q-020) |
 | Instalments and booking | the instalment is paid before its sessions are booked | own decision (D-035) |
+| New slot after the school cancels | searched up to 14 days ahead | own decision (D-056) |
 | Prices | not set; the admin enters them | own decision (D-034) |
 
 ## Run it locally
