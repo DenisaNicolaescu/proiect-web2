@@ -37,7 +37,6 @@
 - D-029 · No fixed instructor-car pairs
 - D-030 · Complete file for the exam
 - D-031 · Skills list
-- D-032 · After a failed theory exam
 - D-033 · Counting the 15 days after a failed practical exam
 - D-034 · Prices are entered by the admin
 - D-035 · Payment before booking
@@ -45,6 +44,24 @@
 - D-037 · Who reads the observations
 - D-038 · Instructors and cars in the seed
 - D-039 · Payments recorded by hand
+- D-040 · Login with email and password
+- D-041 · Notifications by email through Brevo
+- D-042 · Accounts created by the admin, one role each
+- D-043 · A lost session is made up with an extra paid session
+- D-044 · Order of the exams
+- D-045 · After a failed theory exam: 15 days
+- D-046 · Rescheduling when the school cancels
+- D-047 · Exam batches
+- D-048 · Student calendar and preferred instructor
+- D-049 · Scope: screens and exclusions
+- D-050 · Student documents stay until the admin deletes them
+- D-051 · Double booking is blocked in Postgres
+- D-052 · Time zone Europe/Bucharest
+- D-053 · Reminders run in a separate worker
+- D-054 · API documentation generated from the schemas
+- D-055 · Rate limits kept in Postgres
+- D-056 · How far ahead a new slot is proposed
+- D-057 · Sender of the production emails
 
 ---
 
@@ -260,7 +277,7 @@
 ## D-024 · No chat for now
 - **Status:** approved
 - **Date:** 2026-12-28
-- **Rule:** The chat the school suggested is out of scope and optional, only if time remains. The instructor's observations on a session stay in scope. Open: Q-034.
+- **Rule:** The chat the school suggested is out of scope and optional, only if time remains. The instructor's observations on a session stay in scope. Login: D-040.
 - **Why:** The observations are already in the requirements; the lab teacher confirmed that the chat is optional.
 - **Rejected:** Building the chat now.
 - **Evidence:** `INTERVIEW.md`, answer 13 and "Decizii de scope după interviu" (lab teacher, 2026-12-17). User decision, 2026-12-28 (PROPOSAL approved).
@@ -329,15 +346,6 @@
 - **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-027. Context: `docs/brief.md` (progress).
 - **Source:** own decision (user), not from the interview · confidence high
 
-## D-032 · After a failed theory exam
-- **Status:** approved
-- **Date:** 2026-12-28
-- **Rule:** 0 days of waiting and 0 extra hours. The admin can edit both values.
-- **Why:** The school gave limits only for the practical exam.
-- **Rejected:** Not stated.
-- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-028. Context: `INTERVIEW.md`, answer 15 (practical exam only).
-- **Source:** own decision (user), not from the interview · confidence high
-
 ## D-033 · Counting the 15 days after a failed practical exam
 - **Status:** approved
 - **Date:** 2026-12-28
@@ -399,4 +407,167 @@
 - **Why:** The brief asks for a payment plan, payments received and arrears, not for online payment.
 - **Rejected:** An online payment provider.
 - **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-007. Context: `docs/brief.md` (payments).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-040 · Login with email and password
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** Every role logs in with an email address and a password. There is no login by phone number or code.
+- **Why:** One address serves login, password reset and notifications (D-041), and it fits D-005.
+- **Rejected:** Phone and password; one-time SMS code; email or phone. The school suggested "nr de telefon sau cod".
+- **Evidence:** own decision (user, 2026-12-29, PROPOSAL approved), closes Q-034. Context: `INTERVIEW.md`, answer 13 (the suggestion).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-041 · Notifications by email through Brevo
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** Production notifications (reminder, cancellation with a proposed slot) go out by email only, through Brevo, sent with nodemailer. Locally email goes to Mailpit; CI sends no real email. Sender: D-057.
+- **Why:** Every account has an email address (D-040), and one channel is less to build and keep working.
+- **Rejected:** SMS via SMSLink.ro; both channels; a list of notifications in the app.
+- **Evidence:** own decision (user, 2026-12-29, PROPOSAL approved), closes Q-008. Context: `docs/brief.md` (notifications).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-042 · Accounts created by the admin, one role each
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** The admin creates every account; there is no public sign-up. The person sets the password from a link sent by email. An account has exactly one role; the owner, who is also an instructor, has two accounts with different emails.
+- **Why:** Nobody outside the school gets in, and permission checks stay simple.
+- **Rejected:** Public sign-up, with or without approval; several roles on one account.
+- **Evidence:** own decision (user, 2026-12-29, PROPOSAL approved). Context: `INTERVIEW.md`, header (the owner is also an instructor); `docs/brief.md` (roles).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-043 · A lost session is made up with an extra paid session
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** A student who lost a session through a late cancellation can pay for an extra session, at a price the admin sets; it shows as not set until then. The recorded payment allows one more booking.
+- **Why:** The 3 instalments cover exactly 15 sessions (30 hours), so without it a student with a lost session could never reach 30 hours. It extends D-034.
+- **Rejected:** A free session given by the admin; not using up the lost session.
+- **Evidence:** own decision (user, 2026-12-29, PROPOSAL approved). Context: `INTERVIEW.md`, answers 4, 16 and 17. It relies on the starting value of Q-019.
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-044 · Order of the exams
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** The conditions of D-020 are required for the theory exam. The practical exam also requires the theory exam passed.
+- **Why:** The order is the legal procedure: the two tests are taken "succesiv", on different days, and those who pass theory are scheduled for the practical. Asking for all 30 practice hours before the theory exam is the user's own decision, based on the school's "gata de examen".
+- **Rejected:** Ready for the practical exam only; not tracking the theory exam.
+- **Evidence:** OMAI 268/2010, consolidated with Order 69/2026, https://legislatie.just.ro/Public/DetaliiDocument/124490 (read 2026-12-29), art. 3^1 (1) and art. 8 (5), for the order; `INTERVIEW.md`, answer 8. User decision, 2026-12-29 (PROPOSAL approved).
+- **Source:** official text for the order; own decision (user) for the hours · confidence high
+
+## D-045 · After a failed theory exam: 15 days
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** The new theory exam is at least 15 days after the failed one, the 15th day included, with 0 extra hours. The admin can edit both values.
+- **Why:** The order allows a new exam "numai după o perioadă de cel puțin 15 zile de la data declarării ca «respins»". It asks for no extra hours after the theory exam.
+- **Rejected:** 0 days (D-032), which contradicts the order; a floor of 15 days that the admin cannot lower.
+- **Evidence:** OMAI 268/2010, consolidated with Order 69/2026, https://legislatie.just.ro/Public/DetaliiDocument/124490 (read 2026-12-29), art. 12 (2). User decision, 2026-12-29 (PROPOSAL approved), supersedes D-032. Counting the 15th day follows D-033.
+- **Source:** official text (15 days); own decision (user) for the rest · confidence high
+
+## D-046 · Rescheduling when the school cancels
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** When an instructor cancels or a car goes into maintenance, the session is not lost and stays paid. The app proposes the first valid slot, by email and in the app, with "accept" and "choose another". The slot is not held: accepting runs the full booking check again, and if the slot is taken the app proposes the next one. Search window: D-056.
+- **Why:** The brief asks for an automatic proposal; an unheld slot needs no expiry and blocks nobody.
+- **Rejected:** A held slot; three proposals; automatic rebooking.
+- **Evidence:** own decision (user, 2026-12-29, PROPOSAL approved). Context: `docs/brief.md` (notifications, Definition of Done); extends D-019.
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-047 · Exam batches
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** The admin creates a batch (date, theory or practical, places, and the instructor for a practical one) and adds only students who may take that exam (D-044). The student confirms or declines in the app. The admin records passed or failed.
+- **Why:** The brief asks for batches, confirmation and a result, without saying who does what.
+- **Rejected:** The student asks and the admin confirms; the admin does everything.
+- **Evidence:** own decision (user, 2026-12-29, PROPOSAL approved). Context: `docs/brief.md` (exam scheduling); the instructor's calendar is blocked by D-018.
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-048 · Student calendar and preferred instructor
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** The student's calendar is made of their own sessions, exams and theory classes; at any other time they count as free. Slots with the preferred instructor come first, and other instructors are allowed. A proposed new slot (D-046) tries the preferred instructor first.
+- **Why:** The app already has this data, so the student fills in nothing.
+- **Rejected:** Busy or free times entered by the student; booking only with the preferred instructor; the preference as information only.
+- **Evidence:** own decision (user, 2026-12-29, PROPOSAL approved). Context: `docs/brief.md` (three calendars, preferred instructor).
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-049 · Scope: screens and exclusions
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** 15 screens. Everyone: login, set or reset password. Student: home, booking, my sessions, my file and payments. Instructor: my calendar, session page. Admin: students, student file, groups and attendance, instructors and cars, exam batches, rules and prices, week calendar. Not in the project: ARR or DRPCIV integration, invoices and accounting, a mobile app, languages other than Romanian, several schools, SMS, public sign-up; and, from earlier decisions, other categories (D-013), chat (D-024), online payment (D-039), a minimum of hours outside the locality (D-020).
+- **Why:** Each screen serves a must of the brief or a decision, except the week calendar, which the user added.
+- **Rejected:** Not stated.
+- **Evidence:** user decision, 2026-12-29 (PROPOSAL approved); `docs/brief.md`; the scope section of `README.md`.
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-050 · Student documents stay until the admin deletes them
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** Documents in the student file are never deleted automatically. They stay until the admin deletes them; a student can ask for deletion.
+- **Why:** No automatic rule can remove a document that is still needed.
+- **Rejected:** Automatic deletion when the course ends (the first proposal, 2026-12-29).
+- **Evidence:** own decision (user, 2026-12-29), closes Q-037. Context: D-012, D-015; the school was not asked.
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-051 · Double booking is blocked in Postgres
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** Exclusion constraints on the time ranges of the car, the instructor and the student stop overlapping sessions, inside the booking transaction. A check in code alone is not enough.
+- **Why:** Two bookings at the same moment can both pass a check in code; the constraint lets only one succeed.
+- **Rejected:** Not stated.
+- **Evidence:** user decision, 2026-12-29 (PROPOSAL approved). Context: `docs/brief.md` (transactional booking, concurrency test); D-003. No code yet.
+- **Source:** user · confidence high
+
+## D-052 · Time zone Europe/Bucharest
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** Times are stored as `timestamptz`. Days, hours and limits are computed in Europe/Bucharest, including on the days the clock changes.
+- **Why:** Daily limits, night hours and the 24-hour rule depend on local time, whatever the time zone of the server.
+- **Rejected:** Not stated.
+- **Evidence:** user decision, 2026-12-29 (PROPOSAL approved). Context: `docs/lab2.md`, part E (clock-change tests). No code yet.
+- **Source:** user · confidence high
+
+## D-053 · Reminders run in a separate worker
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** The reminder job runs in its own worker container on the VM. A unique row per notification makes two simultaneous runs send one email.
+- **Why:** The job must run in production without a laptop, and never send twice.
+- **Rejected:** Not stated.
+- **Evidence:** user decision, 2026-12-29 (PROPOSAL approved). Context: `docs/lab2.md`, part A; `docs/REQUIREMENTS.md`, R-18; D-011. No code yet.
+- **Source:** user · confidence high
+
+## D-054 · API documentation generated from the schemas
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** The OpenAPI documentation is generated from the Fastify schemas with `@fastify/swagger` and served at `/docs` with its UI package.
+- **Why:** The schemas already exist for validation (D-004), so the documentation cannot drift from them.
+- **Rejected:** Not stated.
+- **Evidence:** user decision, 2026-12-29 (PROPOSAL approved). Context: `docs/catalog-rules.md`, section 2; `docs/REQUIREMENTS.md`, T-06, R-09, R-13. No code yet.
+- **Source:** user · confidence high
+
+## D-055 · Rate limits kept in Postgres
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** The rate limits for login, password reset and booking are kept in Postgres, not in memory.
+- **Why:** They survive a restart and hold with several instances.
+- **Rejected:** Not stated.
+- **Evidence:** user decision, 2026-12-29 (PROPOSAL approved). Context: `docs/REQUIREMENTS.md`, R-10; `docs/LESSONS-P1.md`, #10. No code yet.
+- **Source:** user · confidence high
+
+## D-056 · How far ahead a new slot is proposed
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** The 3-day limit of D-028 applies to the bookings a student makes. A proposal after the school cancels (D-046) searches up to 14 days ahead; the admin can edit the 14 days. If no slot is found, the student is told and picks one later.
+- **Why:** With only 3 days, there would often be nothing to propose.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-29), closes Q-038. Context: D-028, D-046.
+- **Source:** own decision (user), not from the interview · confidence high
+
+## D-057 · Sender of the production emails
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** Brevo sends from the project author's own verified email address, with the display name "Start Auto". The DuckDNS domain is not used for email. Some messages may land in spam; this is accepted. The address is configuration, never written in the repo.
+- **Note:** Brevo replaces a sender at a free email provider (such as Gmail or Yahoo) with an address at `brevosend.com`, because such domains cannot be authenticated. With such an address, recipients see "Start Auto" but not the author's address.
+- **Why:** It needs no domain of its own.
+- **Rejected:** Sending from the DuckDNS domain.
+- **Evidence:** own decision (user, 2026-12-29), closes Q-036. Note: https://help.brevo.com/hc/en-us/articles/16045394674066 (from a search summary, 2026-12-29; not tested with a Brevo account).
 - **Source:** own decision (user), not from the interview · confidence high

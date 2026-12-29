@@ -16,7 +16,7 @@
 - Q-005 · Which runner does CI use: Graffino self-hosted (`[self-hosted, graffino]`) or GitHub-hosted (`ubuntu-latest`)? · _answered_
 - Q-006 · What are the design tokens (colors, type, spacing) and any brand of the school?
 - Q-007 · How are instalment payments processed (provider, or only tracked by hand)? · _answered_
-- Q-008 · Which real notification channel runs in production: SMS via SMSLink.ro, email via Brevo, or both?
+- Q-008 · Which real notification channel runs in production: SMS via SMSLink.ro, email via Brevo, or both? · _answered_
 - Q-009 · Which object storage runs locally and in production? · _answered_
 - Q-010 · Should the app and the migrations connect to Postgres as a user without superuser rights?
 - Q-011 · How are production database backups made, kept and tested?
@@ -42,8 +42,11 @@
 - Q-031 · Can a session be booked before the instalment that covers it is paid? · _answered_
 - Q-032 · Are there exceptions to the 24-hour cancellation rule, and what happens when a student or instructor is late? · _answered_
 - Q-033 · Who can read the instructor's observations on a session? · _answered_
-- Q-034 · Do students log in with an email, a phone number or a code?
+- Q-034 · Do students log in with an email, a phone number or a code? · _answered_
 - Q-035 · Which instructor and car go on the seeded sessions, and how are the other instructors and cars named? · _answered_
+- Q-036 · Which sender address and domain does Brevo use in production? · _answered_
+- Q-037 · How long are the documents in the student file kept? · _answered_
+- Q-038 · How far ahead does the app look for a new slot when the school cancels, and what happens if there is none? · _answered_
 
 ---
 
@@ -94,10 +97,11 @@
 - **Recorded as:** D-039
 
 ## Q-008 · Which real notification channel runs in production: SMS via SMSLink.ro, email via Brevo, or both?
-- **Status:** open
+- **Status:** answered 2026-12-29
 - **Blocks:** the production notification sender (reminders, instructor cancellations)
 - **Who answers:** The user, after the interview with the school
-- **Proposed answer:** SMS via SMSLink.ro and/or email via Brevo, to confirm at the interview. Locally and in CI notifications stay on Mailpit or a fake channel (the user's note, not yet a decision).
+- **Answer:** Email only, through Brevo; no SMS. Local runs stay on Mailpit. Own decision (user), not from the interview.
+- **Recorded as:** D-041
 
 ## Q-009 · Which object storage runs locally and in production?
 - **Status:** answered 2026-12-18
@@ -161,7 +165,7 @@
 - **Blocks:** the rescheduling rule after a failed exam (W-11)
 - **Who answers:** The school, through the user
 - **Context:** A failed student can be scheduled again after 15 days and after 6 hours of driving; the school did not specify whether the 6 hours come on top of the 30 (`INTERVIEW.md`, answers 15 and 4).
-- **Proposed answer:** Starting value: yes, 6 hours on top of the 30, which the admin can change. A student is ready for the exam only after all the practice hours (answer 8), so the 30 are already done when the exam is failed.
+- **Proposed answer:** Starting value: yes, 6 hours on top of the 30, which the admin can change. A student is ready for the exam only after all the practice hours (answer 8), so the 30 are already done when the exam is failed. OMAI 268/2010, art. 12 (3), supports it: after a failed practical exam it asks for proof of "cel puțin 6 ore suplimentare de pregătire practică" (https://legislatie.just.ro/Public/DetaliiDocument/124490, read 2026-12-29).
 
 ## Q-019 · What happens to a session lost through a late cancellation?
 - **Status:** investigating
@@ -238,8 +242,8 @@
 - **Blocks:** exam results and rescheduling (M-05)
 - **Who answers:** The school, through the user
 - **Context:** The 15 days and 6 hours were given for the practical exam only (`INTERVIEW.md`, answer 15). The school was not asked about the theory exam.
-- **Answer:** 0 days of waiting and 0 extra hours; the admin can edit both. Own decision (user), not from the interview.
-- **Recorded as:** D-032
+- **Answer:** Changed 2026-12-29: 15 days of waiting (OMAI 268/2010, art. 12 (2)) and 0 extra hours; the admin can edit both. The first answer, 2026-12-28, was 0 days.
+- **Recorded as:** D-045 (supersedes D-032)
 
 ## Q-029 · How are the 15 days after a failed practical exam counted?
 - **Status:** answered 2026-12-28
@@ -282,10 +286,12 @@
 - **Recorded as:** D-037
 
 ## Q-034 · Do students log in with an email, a phone number or a code?
-- **Status:** open
+- **Status:** answered 2026-12-29
 - **Blocks:** the login plan and the student accounts
 - **Who answers:** The user, in the login plan
 - **Context:** The school suggested login "cu nr de telefon sau cod" (`INTERVIEW.md`, answer 13). D-005 fixes sessions and passwords, not the identifier. The notification channel is Q-008.
+- **Answer:** Email and password, for every role. Own decision (user), not from the interview.
+- **Recorded as:** D-040
 
 ## Q-035 · Which instructor and car go on the seeded sessions, and how are the other instructors and cars named?
 - **Status:** answered 2026-12-28
@@ -294,3 +300,27 @@
 - **Context:** The record of student C1 shows no instructor or car, and the two-day schedule of I1 shows no car (`WEEK.md`, sections 2 and 3). Only the counts are known: 3 instructors, 3 cars (`INTERVIEW.md`, answer 18). Anything filled in would be invented and must not be shown as real data.
 - **Answer:** All seeded sessions get I1 and Mașina 1; the others are I2, I3, Mașina 2 and Mașina 3. The assignment is marked as a choice, not real data. Own decision (user), not from the interview.
 - **Recorded as:** D-038
+
+## Q-036 · Which sender address and domain does Brevo use in production?
+- **Status:** answered 2026-12-29
+- **Blocks:** production email: password links, reminders, cancellations (D-041, D-042)
+- **Who answers:** The user, when the Brevo account is set up
+- **Context:** The live site is on a DuckDNS subdomain (D-011). Not checked yet: whether DuckDNS allows the DNS records Brevo needs to authenticate a domain, and whether a single verified address is enough for the emails to arrive.
+- **Answer:** The project author's own verified email address, with the display name "Start Auto"; the DuckDNS domain is not used for email. Some messages may land in spam. Own decision (user), not from the interview.
+- **Recorded as:** D-057
+
+## Q-037 · How long are the documents in the student file kept?
+- **Status:** answered 2026-12-29
+- **Blocks:** deleting student documents (D-012, D-015)
+- **Who answers:** The user; the school was not asked
+- **Context:** The file holds sensitive documents: medical and psychological certificates, the criminal record, the identity card. Not checked: whether the law makes the school keep any of them for a period.
+- **Answer:** No automatic deletion: documents stay until the admin deletes them, and a student can ask for deletion. Own decision (user), not from the interview.
+- **Recorded as:** D-050
+
+## Q-038 · How far ahead does the app look for a new slot when the school cancels, and what happens if there is none?
+- **Status:** answered 2026-12-29
+- **Blocks:** the rescheduling proposal (M-07, D-046)
+- **Who answers:** The user
+- **Context:** Students book at most 3 calendar days ahead (D-028) and instructors enter availability by date (D-018), so there can be no valid slot in that window. D-046 does not say whether the proposal keeps the same limit, or what the student sees when nothing is free.
+- **Answer:** A proposal searches up to 14 days ahead (editable); the 3-day limit applies only to the student's own bookings. If nothing is found, the student is told and picks a slot later. Own decision (user), not from the interview.
+- **Recorded as:** D-056
