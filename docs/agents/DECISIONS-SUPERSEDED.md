@@ -9,6 +9,7 @@
 
 ## Index
 - D-008 · Documents in S3-compatible object storage · _superseded-by D-012_
+- D-032 · After a failed theory exam · _superseded-by D-045_
 
 ---
 
@@ -21,3 +22,12 @@
 - **Rejected:** Files in the database or on disk (not stated).
 - **Evidence:** user brief in the setup session (2026-12-16); will be in `docs/brief.md`
 - **Source:** user · confidence high
+
+## D-032 · After a failed theory exam
+- **Status:** superseded-by D-045
+- **Date:** 2026-12-28
+- **Rule:** 0 days of waiting and 0 extra hours. The admin can edit both values.
+- **Why:** The school gave limits only for the practical exam.
+- **Rejected:** Not stated.
+- **Evidence:** own decision (user, 2026-12-28, PROPOSAL approved), closes Q-028. Context: `INTERVIEW.md`, answer 15 (practical exam only).
+- **Source:** own decision (user), not from the interview · confidence high
